@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Relief Hub — Free, Zero-Spin Survival Tools (2026)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .filter-pill[aria-pressed="true"] {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-4xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Header (Safe Space) -->
+    <header class="mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
+        <span>100% Free Forever</span>
+        <span>&bull;</span>
+        <span>Zero Ads or Affiliates</span>
+        <span>&bull;</span>
+        <span>Nothing Tracked</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        Free Survival &amp; Fine-Print Shield Hub
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+        Eight plain-English tools built to solve the biggest financial, healthcare, housing, and fraud bottlenecks in 2026&mdash;with zero upsells, zero propaganda, and every hidden trap exposed.
+      </p>
+    </header>
+
+    <!-- Search & Filter -->
+    <div class="mb-6 space-y-3">
+      <input id="hub-search" type="search" placeholder="Type what you are dealing with (e.g. hospital bill, food, eviction, scam, student loan, transfer fee)..." class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter tools by urgency">
+        <button type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition" data-cat="all" aria-pressed="true">All 8 Tools</button>
+        <button type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition" data-cat="urgent" aria-pressed="false">Immediate Crisis</button>
+        <button type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition" data-cat="debt" aria-pressed="false">Bills &amp; Debt</button>
+        <button type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition" data-cat="global" aria-pressed="false">Global &amp; Cost of Living</button>
+      </div>
+    </div>
+
+    <!-- Tool Grid -->
+    <div id="hub-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+    <!-- Ethical Support & Licensing Bar -->
+    <section class="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="text-sm font-bold text-emerald-950">100% Free for Individuals &mdash; Zero Ads, Zero Tracking</div>
+        <p class="text-xs text-emerald-900 mt-1">
+          If these tools saved you money or stress, help keep them online&mdash;or license a custom-branded version for your clinic, union, library, or company.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <button type="button" id="open-support" class="px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition">
+          Support / Tip Jar
+        </button>
+        <button type="button" id="open-org" class="px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 text-xs font-semibold hover:bg-emerald-100 transition">
+          For Organizations
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-6 pt-4 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>Open-source static suite. Zero cookies, zero analytics, zero data collection.</div>
+      <div>Informational tools only &mdash; not legal, medical, or tax advice.</div>
+    </footer>
+  </div>
+
+  <!-- Support / Organization Modal -->
+  <div id="hub-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3">
+        <h2 id="modal-title" class="text-lg font-bold text-slate-900">Support or Partner</h2>
+        <button type="button" id="close-modal" class="text-slate-400 hover:text-slate-800 text-lg font-bold leading-none">&times;</button>
+      </div>
+      <div id="modal-body" class="mt-3 text-sm text-slate-600 space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    // === MONETIZATION CONFIG (Edit these 2 lines when ready) ===
+    const SITE_CONFIG = {
+      TIP_JAR_URL: 'https://buymeacoffee.com/YOUR_HANDLE',
+      CONTACT_EMAIL: 'hello@yourdomain.com'
+    };
+
+    const tools = [
+      {
+        num: '#1',
+        cat: 'urgent debt',
+        title: 'Healthcare & Medical Bill Shield',
+        file: 'healthcare_cliff_shield.html',
+        hook: 'Uninsured care tonight + wipe out hospital bills under IRS 501(r) + $400 quote dispute + collections defense.',
+        trap: 'Never put a hospital bill on a 21% credit card—it erases your federal charity-care rights.'
+      },
+      {
+        num: '#4',
+        cat: 'urgent',
+        title: 'Food, Shelter & Eviction Safety-Net Shield',
+        file: 'shelter_hunger_shield.html',
+        hook: 'Same-day no-ID food pantries, 211 / HUD shelter links, 7-day Expedited SNAP checker, and eviction-notice rights.',
+        trap: 'A landlord\'s "3-day notice" is NOT a court eviction order—don\'t abandon your home before a judge rules.'
+      },
+      {
+        num: '#2',
+        cat: 'urgent global',
+        title: '15-Minute Anti-AI-Fraud & Cyber Lockdown',
+        file: 'anti_fraud_lockdown.html',
+        hook: 'Free federal freezes at Equifax, Experian, TransUnion & ChexSystems + phone port-out lock + AI voice-scam rule.',
+        trap: '"Free 12-month credit monitoring" leaves your credit completely unlocked and auto-bills you later.'
+      },
+      {
+        num: '#3',
+        cat: 'debt',
+        title: 'Paycheck-Gap & High-APR Debt Triage',
+        file: 'debt_paycheck_triage.html',
+        hook: 'Protect your 4 survival walls before payday, calculate highest-APR interest savings, and copy hardship scripts.',
+        trap: 'Never starve rent or electricity to pay an unsecured credit card—cards can\'t evict you.'
+      },
+      {
+        num: '#5',
+        cat: 'global',
+        title: 'Wartime Fuel, Tariff & Cost-Shock Buffer',
+        file: 'cost_shock_buffer.html',
+        hook: 'Separate real 2026 fuel/tariff shocks from retail padding and claw back monthly grocery, gas, and power spend.',
+        trap: 'Same $4.99 box with 15%–20% fewer ounces—always shop by price-per-ounce on the shelf tag.'
+      },
+      {
+        num: '#6',
+        cat: 'global',
+        title: 'Global Remittance & Hidden FX-Spread Shield',
+        file: 'global_remittance_shield.html',
+        hook: 'Expose the hidden exchange-rate skim on cross-border transfers and compare against World Bank 3.29% benchmarks.',
+        trap: '"$0 transfer fee" apps often skim 5%–10% off a rigged exchange rate; always choose local currency at foreign ATMs.'
+      },
+      {
+        num: '#7',
+        cat: 'debt',
+        title: 'Student Loan Default & Garnishment Shield',
+        file: 'student_loan_shield.html',
+        hook: 'Check your 15% federal garnishment cap, FFEL vs. Direct Loan pause status, and 30-day hearing freeze letter.',
+        trap: 'Once wage garnishment starts, federal rules block fast consolidation—act during the 30-day notice window.'
+      },
+      {
+        num: '#8',
+        cat: 'debt global',
+        title: 'Home & Auto Insurance Surge Shield',
+        file: 'insurance_surge_shield.html',
+        hook: 'Test whether a small repair claim costs more in 3-year rate hikes than paying cash, plus renewal discount scripts.',
+        trap: 'Even calling claims to "ask if it\'s covered" can log a $0 claim on your CLUE report and raise your rate.'
+      }
+    ];
+
+    let activeCat = 'all';
+
+    function renderGrid() {
+      const q = document.getElementById('hub-search').value.trim().toLowerCase();
+      const filtered = tools.filter((t) => {
+        const catOk = activeCat === 'all' || t.cat.includes(activeCat);
+        const textOk = !q || (t.title + ' ' + t.hook + ' ' + t.trap).toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      const grid = document.getElementById('hub-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="md:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">No tools matched "${q}". Try clearing the search or clicking "All 8 Tools".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((t) => `
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Tool ${t.num}</span>
+              <span class="text-xs font-mono text-slate-400">${t.file}</span>
+            </div>
+            <h2 class="text-base font-bold text-slate-900">${t.title}</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${t.hook}</p>
+            <div class="mt-3 rounded-lg bg-rose-50 border border-rose-100 p-2.5 text-xs text-rose-900">
+              <strong>Fine Print Exposed:</strong> ${t.trap}
+            </div>
+          </div>
+          <a href="${t.file}" class="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-700 transition">
+            Open Tool &rarr;
+          </a>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('hub-search').addEventListener('input', renderGrid);
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-cat');
+        document.querySelectorAll('.filter-pill').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        renderGrid();
+      });
+    });
+
+    // Modal logic for Tip Jar & Institutional Licensing
+    const modal = document.getElementById('hub-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    function openModal(mode) {
+      if (mode === 'support') {
+        modalTitle.textContent = 'Keep This Hub Free';
+        modalBody.innerHTML = `
+          <p class="text-xs sm:text-sm leading-relaxed">This suite never runs ads or sells your data. Voluntary tips fund hosting, updates, and new plain-English tools.</p>
+          <a href="${SITE_CONFIG.TIP_JAR_URL}" target="_blank" rel="noopener noreferrer" class="block text-center w-full px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
+            Leave a Voluntary Tip &rarr;
+          </a>
+          <div class="pt-2 border-t border-slate-100 text-xs text-slate-500">
+            Need 1-on-1 help reviewing an itemized medical bill or organizing a custom appeal packet? Email <strong class="text-slate-800">${SITE_CONFIG.CONTACT_EMAIL}</strong>.
+          </div>
+        `;
+      } else {
+        modalTitle.textContent = 'For Clinics, Unions, Libraries & Employers';
+        modalBody.innerHTML = `
+          <p class="text-xs sm:text-sm leading-relaxed">Want a private, custom-branded version of these 8 tools pre-loaded with your state laws, local clinic numbers, and printable staff handouts?</p>
+          <ul class="text-xs space-y-1.5 text-slate-700 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <li>&bull; <strong>Custom Domain &amp; Branding:</strong> Your logo and local hotline numbers</li>
+            <li>&bull; <strong>Zero Data Risk:</strong> 100% client-side, nothing stored on servers</li>
+            <li>&bull; <strong>Turnkey Handouts:</strong> Print-ready flyers for waiting rooms &amp; staff</li>
+          </ul>
+          <a href="mailto:${SITE_CONFIG.CONTACT_EMAIL}?subject=Custom%20Public%20Relief%20Hub%20Licensing" class="block text-center w-full px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-700 transition">
+            Email ${SITE_CONFIG.CONTACT_EMAIL} &rarr;
+          </a>
+        `;
+      }
+      modal.classList.remove('hidden');
+    }
+
+    document.getElementById('open-support').addEventListener('click', () => openModal('support'));
+    document.getElementById('open-org').addEventListener('click', () => openModal('org'));
+    document.getElementById('close-modal').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>
