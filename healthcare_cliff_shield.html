@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Bill Help — Free &amp; Plain English (2026)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn[aria-selected="true"] {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .tab-btn[data-tab="carenow"][aria-selected="true"] {
+      background-color: #059669;
+      border-color: #059669;
+    }
+    .tab-btn[data-tab="carenow"][aria-selected="false"] {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
+        <span>100% Free</span>
+        <span>&bull;</span>
+        <span>No Sign-Up</span>
+        <span>&bull;</span>
+        <span>Nothing Sold</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        You&rsquo;re Not Alone &mdash; A Safe Space for Medical &amp; Coverage Help
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+        Over <strong>100 million Americans</strong> are carrying medical debt or navigating care without insurance. This is not a personal failure&mdash;it&rsquo;s a broken billing system. Nothing you type here is saved or shared, and nothing is for sale.
+      </p>
+    </header>
+
+    <!-- Situation Picker (Plain-English Tabs) -->
+    <div class="mb-6">
+      <button type="button" class="tab-btn w-full text-left px-5 py-4 rounded-2xl text-base font-bold border-2 border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition mb-3" data-tab="carenow" aria-selected="true">
+        <div class="flex items-center justify-between gap-2">
+          <span>I Need Healthcare Right Now &amp; Have No Insurance</span>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 shrink-0">Start Here</span>
+        </div>
+        <div class="text-xs sm:text-sm font-normal opacity-90 mt-1">Where to go today, what they legally must charge you, and how to not get turned away</div>
+      </button>
+
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Or, if you already got a bill:</p>
+      <nav aria-label="Choose your situation" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="fap" aria-selected="false">
+          <div>1. I have a hospital bill I can&rsquo;t pay</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">See if you can get it wiped out or discounted</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="gfe" aria-selected="false">
+          <div>2. My bill was higher than the quote</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">Check if you can legally dispute the extra charge</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="collections" aria-selected="false">
+          <div>3. A debt collector is chasing me</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">Protect your credit &amp; paycheck, and pause calls</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="audit" aria-selected="false">
+          <div>4. Check for errors &amp; copy scripts</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">6 quick checks + ready-to-send messages</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="fineprint" aria-selected="false">
+          <div>5. Fine print exposed</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">5 hospital &amp; debt traps they don&rsquo;t tell you about</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="global" aria-selected="false">
+          <div>6. The global picture</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">Why U.S. healthcare is like this (it&rsquo;s not your fault)</div>
+        </button>
+      </nav>
+    </div>
+
+    <!-- PANEL 0: Need Healthcare Right Now (No Insurance) -->
+    <section id="panel-carenow" class="tab-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">How to Get Care Today Without Insurance</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          You do <strong>not</strong> need insurance to be seen. Pick what matches how urgent this is:
+        </p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl border border-rose-200 bg-rose-50 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-800">1. Emergency Right Now?</div>
+          <h3 class="text-base font-bold text-rose-950 mt-1">Go to the nearest Emergency Room &mdash; they cannot turn you away</h3>
+          <p class="text-xs sm:text-sm text-rose-900 mt-1.5 leading-relaxed">
+            Under federal law (<strong>EMTALA</strong>), every ER must treat and stabilize you regardless of insurance or money. Do not delay emergency care over cost—if it&rsquo;s a nonprofit hospital, use <strong>Tab 1</strong> afterward to apply for free charity care.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-emerald-800">2. Need a Doctor, Clinic, Dental, or Prescriptions?</div>
+          <h3 class="text-base font-bold text-emerald-950 mt-1">Use a Federally Funded Community Health Center (Sliding Scale)</h3>
+          <p class="text-xs sm:text-sm text-emerald-900 mt-1.5 leading-relaxed">
+            Over <strong>16,200 clinics nationwide</strong> charge based on what you can afford (often <strong>$0 to $75</strong>) and <strong>never turn anyone away</strong> for inability to pay. Many also include mental health care and deeply discounted 340B pharmacies.
+          </p>
+          <div class="mt-3 flex flex-wrap gap-2.5">
+            <a href="https://findahealthcenter.hrsa.gov/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
+              Find a Sliding-Scale Clinic by ZIP Code &rarr;
+            </a>
+            <a href="https://www.211.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-lg bg-white border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-semibold hover:bg-emerald-100 transition">
+              Call / Text 211 for Local Free Clinics
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-600">3. Non-Emergency Today (Urgent Care)</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Before you check in, ask: <strong>&ldquo;What is your flat self-pay cash price?&rdquo;</strong> Urgent care cash rates are usually <strong>$150&ndash;$250</strong> compared to $1,500+ at an ER.
+            </p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-600">4. Mental Health Crisis (24/7 Free)</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Call or text <strong>988</strong> anytime—completely free, confidential, and available 24/7 with no insurance required.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 1: Wipe Out / Slash Hospital Bill -->
+    <section id="panel-fap" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Can You Wipe Out This Hospital Bill?</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Most U.S. hospitals are nonprofits. By law, they <strong>must</strong> offer free or discounted care based on your income—even if you had high-deductible insurance.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+        <div>
+          <label for="fap-household" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            How many people live in your home?
+          </label>
+          <select id="fap-household" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="1">1 person (just me)</option>
+            <option value="2">2 people</option>
+            <option value="3">3 people</option>
+            <option value="4" selected>4 people</option>
+            <option value="5">5 people</option>
+            <option value="6">6 people</option>
+            <option value="7">7 people</option>
+            <option value="8">8 people</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="fap-income" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Total Household Yearly Income ($)
+          </label>
+          <input id="fap-income" type="number" min="0" step="500" value="58000" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+          <p class="text-xs text-slate-500 mt-1">Lost a job recently? Multiply your last 3 months of pay by 4.</p>
+        </div>
+
+        <div>
+          <label for="fap-hospital" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Is it a nonprofit hospital?
+          </label>
+          <select id="fap-hospital" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="nonprofit" selected>Yes — Nonprofit (most U.S. hospitals)</option>
+            <option value="forprofit">No — For-Profit</option>
+            <option value="unsure">I&rsquo;m not sure</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="fap-days" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            How many days since your first bill?
+          </label>
+          <input id="fap-days" type="number" min="0" max="1000" value="45" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+      </div>
+
+      <div id="fap-result" class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      <div id="fap-advice" class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-800"></div>
+
+      <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-sm font-bold text-slate-900">Message to Send the Hospital Right Now</h3>
+          <button type="button" id="copy-fap-script" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition shrink-0">
+            Copy Message
+          </button>
+        </div>
+        <pre id="fap-script-text" class="whitespace-pre-wrap text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-3 font-sans leading-relaxed">Subject: Request for Itemized Bill &amp; Financial Assistance Application — Account #[ACCOUNT_NUMBER]
+
+Hello Billing Department,
+
+I am requesting a complete, line-by-line itemized bill (with all procedure codes) for Account #[ACCOUNT_NUMBER], date of service [DATE].
+
+I am also requesting your Financial Assistance Policy and application under federal IRS Section 501(r). Please pause all billing and collections on this account while I review the itemized bill and submit my application.
+
+Please confirm in writing that you received this request.
+
+Thank you,
+[YOUR_NAME]</pre>
+      </div>
+    </section>
+
+    <!-- PANEL 2: Bill Higher Than Quote -->
+    <section id="panel-gfe" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Was Your Bill Way Higher Than the Quote?</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          If you have no insurance (or paid cash) and got a written price estimate before a scheduled visit, federal law lets you fight any bill that jumps by <strong>$400 or more</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+        <div>
+          <label for="gfe-estimate" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Written Quote You Got ($)
+          </label>
+          <input id="gfe-estimate" type="number" min="0" step="10" value="1200" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="gfe-billed" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Final Bill They Sent ($)
+          </label>
+          <input id="gfe-billed" type="number" min="0" step="10" value="1850" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="gfe-lead" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            How Far Ahead You Booked
+          </label>
+          <select id="gfe-lead" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="10">10+ business days ahead</option>
+            <option value="3" selected>3 to 9 business days ahead</option>
+            <option value="2">Less than 3 days / Walk-in</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="gfe-result" class="mt-6 rounded-xl border p-4"></div>
+
+      <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-sm font-bold text-slate-900">Message to Dispute an Overcharge</h3>
+          <button type="button" id="copy-gfe-script" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition shrink-0">
+            Copy Message
+          </button>
+        </div>
+        <pre id="gfe-script-text" class="whitespace-pre-wrap text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-3 font-sans leading-relaxed">Subject: Billing Dispute — Final Bill Exceeds Written Estimate by $400+ (Account #[ACCOUNT_NUMBER])
+
+Hello Billing Department,
+
+On [ESTIMATE_DATE], I received a written Good Faith Estimate of $[ESTIMATE_AMOUNT] for [SERVICE]. My final bill of $[BILLED_AMOUNT] is $[DIFFERENCE] higher, which exceeds the $400 federal limit under the No Surprises Act.
+
+Please lower the bill to match my written estimate before I file a formal federal dispute.
+
+Thank you,
+[YOUR_NAME]</pre>
+      </div>
+    </section>
+
+    <!-- PANEL 3: Debt Collector Chasing You -->
+    <section id="panel-collections" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">How to Stop a Debt Collector &amp; Protect Your Paycheck</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Do not pay a collector over the phone—and <strong>never ignore a court letter</strong>. Check what protections apply in your state right now.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+        <div>
+          <label for="col-state" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Your State / D.C.
+          </label>
+          <select id="col-state" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900"></select>
+        </div>
+        <div>
+          <label for="col-balance" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Bill Amount ($)
+          </label>
+          <input id="col-balance" type="number" min="0" step="25" value="750" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="col-weekly-pay" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Your Weekly Take-Home Pay ($)
+          </label>
+          <input id="col-weekly-pay" type="number" min="0" step="25" value="800" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+      </div>
+
+      <div id="col-result" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-sm font-bold text-slate-900">Message to Force a Collector to Prove the Debt</h3>
+          <button type="button" id="copy-fdcpa" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition shrink-0">
+            Copy Message
+          </button>
+        </div>
+        <pre id="fdcpa-text" class="whitespace-pre-wrap text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-3 font-sans leading-relaxed">Subject: Request for Proof of Debt — Account #[COLLECTION_ACCOUNT]
+
+To Whom It May Concern,
+
+I am responding to your notice dated [NOTICE_DATE] for Account #[COLLECTION_ACCOUNT]. Under federal law (15 U.S.C. § 1692g), I dispute this bill and require written proof that I owe it.
+
+Please send me:
+1. The original hospital name, date of care, and an itemized list of charges;
+2. Proof that you are legally allowed to collect in my state; and
+3. Proof that the hospital checked whether I qualified for free financial assistance before sending this to collections.
+
+Until you send written proof, stop all collection calls and do not report this to any credit bureau.
+
+Sincerely,
+[YOUR_NAME]</pre>
+      </div>
+    </section>
+
+    <!-- PANEL 4: 6-Point Check + Quote Script -->
+    <section id="panel-audit" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">6 Things to Check Before Paying Any Medical Bill</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Hospital bills are full of mistakes. Run through this list before you hand over a dollar.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="audit-progress" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 6 done</span>
+          <button type="button" id="audit-reset" class="text-xs font-semibold text-slate-500 hover:text-slate-900 underline">Reset</button>
+        </div>
+      </div>
+
+      <div id="audit-list" class="mt-4 space-y-3"></div>
+
+      <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-sm font-bold text-slate-900">Message to Ask for a Written Price Before an Appointment</h3>
+          <button type="button" id="copy-pre-script" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition shrink-0">
+            Copy Message
+          </button>
+        </div>
+        <pre id="pre-script-text" class="whitespace-pre-wrap text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-3 font-sans leading-relaxed">Subject: Request for Written Cash-Pay Price Estimate — [APPOINTMENT_DATE]
+
+Hello Scheduling / Billing Team,
+
+I am booking [PROCEDURE / VISIT] without insurance (self-pay). Under the federal No Surprises Act, please send me a written Good Faith Estimate showing all expected costs—including doctor, facility, and lab fees—before my visit.
+
+Thank you,
+[YOUR_NAME]</pre>
+      </div>
+    </section>
+
+    <!-- PANEL: Fine Print Exposed -->
+    <section id="panel-fineprint" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Fine Print Exposed: 5 Medical Bill Traps</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Understanding these five hidden rules stops most people from overpaying or getting tricked by collectors.
+        </p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #1 &bull; The &ldquo;Sticker Price&rdquo; Illusion</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">The first bill you get is a made-up starting number</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Hospitals bill uninsured patients off a &ldquo;chargemaster&rdquo; list that is often <strong>3x to 10x higher</strong> than what insurance or Medicare pays for the exact same procedure. Never pay the first summary total&mdash;always demand an itemized bill and the cash/insured rate.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #2 &bull; &ldquo;Charity Care Is Only for the Uninsured&rdquo;</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Even if you HAVE insurance, you can still qualify for free hospital aid</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            IRS Section 501(r) financial assistance does <strong>not</strong> exclude people with insurance. If you have a $6,000 deductible you can&rsquo;t afford and your income fits the hospital&rsquo;s cutoff, you can apply to wipe out your deductible balance too.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #3 &bull; Separate Doctor Bills</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">The ER doctor, radiologist, and hospital may bill you separately</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            By law, a nonprofit hospital&rsquo;s Financial Assistance Policy must list which outside doctors inside the hospital are covered and which are not. Always check both the hospital bill and any separate physician group bill.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #4 &bull; &ldquo;Just Pay $25 a Month to Show Good Faith&rdquo;</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">A tiny payment on an old bill can restart the lawsuit clock</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            In many states, debt collectors can only sue you for 3 to 6 years. Making even a $10 &ldquo;good faith&rdquo; payment on an old medical debt can legally reset that timer. Always check your state&rsquo;s statute of limitations and ask for written proof of debt first.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #5 &bull; Putting Medical Debt on a Credit Card</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">You trade a 0%-interest, forgivable medical bill for 21% APR card debt</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            The moment you pay a hospital with a regular credit card (or medical financing card), you lose <strong>all</strong> IRS 501(r) charity-care rights, lose credit-bureau medical debt protections, and start paying ~21% interest. Never put a hospital bill on a credit card before applying for aid.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 5: Global Picture -->
+    <section id="panel-global" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">The Global Reality: Why 100 Million Americans Are Stuck</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          When you zoom out past U.S. headlines, the numbers show why medical debt here is a design problem&mdash;not a personal failure.
+        </p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <!-- Visual Bar Comparison -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-slate-600 mb-3">Annual Healthcare Spending Per Person (USD)</div>
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold text-slate-900 mb-1">
+                <span>United States</span>
+                <span>$14,885 / person (17.2% of GDP)</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-3">
+                <div class="bg-rose-600 h-3 rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                <span>Wealthy Peer Countries Average</span>
+                <span>$7,371 / person</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-3">
+                <div class="bg-emerald-600 h-3 rounded-full" style="width: 49.5%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                <span>Overall OECD Country Average</span>
+                <span>$5,967 / person (9.3% of GDP)</span>
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-3">
+                <div class="bg-sky-600 h-3 rounded-full" style="width: 40.1%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Medical Debt</div>
+            <div class="text-xl font-bold text-slate-900 mt-1">$220B+</div>
+            <p class="text-xs text-slate-600 mt-1">Carried by ~100M Americans. Virtually zero in peer high-income nations.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Life Expectancy</div>
+            <div class="text-xl font-bold text-slate-900 mt-1">3.7 yrs shorter</div>
+            <p class="text-xs text-slate-600 mt-1">79.0 years in the U.S. vs. ~82.7 years in comparable countries.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Doctors &amp; Beds</div>
+            <div class="text-xl font-bold text-slate-900 mt-1">Fewer per 1,000</div>
+            <p class="text-xs text-slate-600 mt-1">U.S.: 2.7 doctors &amp; 2.8 beds per 1,000 vs. OECD avg of 3.9 &amp; 4.2.</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs sm:text-sm text-emerald-950 leading-relaxed">
+          <strong>What this means for you:</strong> Other wealthy countries pay roughly half as much per person by pooling costs and capping what any sick person can owe. In the U.S., extra money goes into middlemen, billing overhead, and inflated sticker prices. You didn&rsquo;t break this system&mdash;and using the free tools on this page to demand charity care, clinic sliding scales, or bill audits is simply claiming protections already written into law.
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Sources Footer -->
+    <footer class="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        Based on 2026 U.S. federal &amp; state rules. Informational only, not legal advice.
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://www.irs.gov/charities-non-profits/financial-assistance-policy-and-emergency-medical-care-policy-section-501r4" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">IRS Charity Care Law</a>
+        <a href="https://www.cms.gov/files/document/nosurpriseactfactsheet-whats-good-faith-estimate508c.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">No Surprises Act Guide</a>
+        <a href="https://library.nclc.org/article/latest-keeping-medical-debt-out-credit-reports" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">State Credit Rules</a>
+        <a href="https://www.oecd.org/en/publications/health-at-a-glance-2025_15a55280-en/united-states_3517f35e-en.html" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">OECD Health Data</a>
+        <a href="https://www.kff.org/global-health-policy/health-policy-101-international-comparison-of-health-systems/?entry=table-of-contents-health-spending" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">KFF Global Comparison</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied to clipboard
+  </div>
+
+  <script>
+    function getFpl100(size) {
+      const n = Math.max(1, Math.min(8, Number(size) || 1));
+      return 15960 + (n - 1) * 5680;
+    }
+
+    function fmtUSD(val) {
+      return '$' + Math.round(val).toLocaleString('en-US');
+    }
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        tabPanels.forEach((p) => p.classList.toggle('hidden', p.id !== 'panel-' + target));
+      });
+    });
+
+    // Toast & Copy
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Message copied')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Message copied');
+      } catch (e) {
+        showToast('Select text to copy');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Panel 1: Charity Care
+    function renderFap() {
+      const size = Number(document.getElementById('fap-household').value) || 1;
+      const income = Math.max(0, Number(document.getElementById('fap-income').value) || 0);
+      const hosp = document.getElementById('fap-hospital').value;
+      const days = Math.max(0, Number(document.getElementById('fap-days').value) || 0);
+
+      const fpl100 = getFpl100(size);
+      const fpl138 = fpl100 * 1.38;
+      const fpl200 = fpl100 * 2.0;
+      const fpl400 = fpl100 * 4.0;
+
+      let headline = 'Ask for Cash Discount';
+      let tierColor = 'bg-amber-50 border-amber-200 text-amber-950';
+      let tierNote = `Your income is above typical charity-care cutoffs (${fmtUSD(fpl400)} for a home of ${size}), but you can still ask for a cash-pay or prompt-pay discount of 30%–60%.`;
+
+      if (income <= fpl138) {
+        headline = 'Likely 100% Free Care';
+        tierColor = 'bg-emerald-50 border-emerald-200 text-emerald-950';
+        tierNote = `Your income is under ${fmtUSD(fpl138)}. Apply for BOTH Medicaid (which often pays bills from the last 3 months) and the hospital's free Financial Assistance program.`;
+      } else if (income <= fpl200) {
+        headline = 'Likely 100% Free Care';
+        tierColor = 'bg-emerald-50 border-emerald-200 text-emerald-950';
+        tierNote = `Most nonprofit hospitals wipe out 100% of your bill when your household income is under ${fmtUSD(fpl200)}. Send the message below to apply.`;
+      } else if (income <= fpl400) {
+        headline = 'Big Discount Likely';
+        tierColor = 'bg-sky-50 border-sky-200 text-sky-950';
+        tierNote = `Between ${fmtUSD(fpl200)} and ${fmtUSD(fpl400)}, most nonprofit hospitals give steep sliding-scale discounts and must cap your bill at what insurance companies pay.`;
+      }
+
+      const ecaLeft = Math.max(0, 120 - days);
+      const fapLeft = Math.max(0, 240 - days);
+
+      document.getElementById('fap-result').innerHTML = `
+        <div class="rounded-xl border p-4 ${tierColor}">
+          <div class="text-xs font-semibold uppercase tracking-wide opacity-80">Your Likely Result</div>
+          <div class="text-xl font-bold mt-1">${headline}</div>
+          <div class="text-xs mt-1 opacity-80">Based on 2026 federal guidelines</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Protected From Collections</div>
+          <div class="text-xl font-bold mt-1 text-slate-900">${ecaLeft} days left</div>
+          <div class="text-xs text-slate-600 mt-1">${ecaLeft > 0 ? 'Lawsuits &amp; credit hits are blocked for 120 days from your first bill.' : '120 days passed—send the message below immediately to pause collections.'}</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Time Left to Apply</div>
+          <div class="text-xl font-bold mt-1 text-slate-900">${fapLeft} days left</div>
+          <div class="text-xs text-slate-600 mt-1">${fapLeft > 0 ? 'You have 240 days total by federal law to apply for financial help.' : '240-day window passed—still apply and ask for a hardship exception.'}</div>
+        </div>
+      `;
+
+      let hospWarning = '<strong>Next step:</strong> Copy the message below and send it through the hospital&rsquo;s patient portal or email so you have proof of the date.';
+      if (hosp === 'forprofit') {
+        hospWarning = '<strong>For-profit note:</strong> Federal charity-care rules only force nonprofit hospitals to offer aid, but many for-profit hospitals have voluntary programs and ~19 states require them anyway. Still ask!';
+      } else if (hosp === 'unsure') {
+        hospWarning = '<strong>How to check:</strong> Google <em>"[Hospital Name] Financial Assistance Policy"</em>—over half of U.S. hospitals are nonprofits required to post it online.';
+      }
+
+      document.getElementById('fap-advice').innerHTML = `<p class="mb-2">${tierNote}</p><p>${hospWarning}</p>`;
+    }
+
+    ['fap-household', 'fap-income', 'fap-hospital', 'fap-days'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderFap);
+      document.getElementById(id).addEventListener('change', renderFap);
+    });
+
+    // Panel 2: Overcharge Dispute
+    function renderGfe() {
+      const est = Math.max(0, Number(document.getElementById('gfe-estimate').value) || 0);
+      const billed = Math.max(0, Number(document.getElementById('gfe-billed').value) || 0);
+      const lead = document.getElementById('gfe-lead').value;
+
+      const diff = billed - est;
+      const eligible = diff >= 400;
+
+      let leadRule = 'They were required to give you a written quote within <strong>3 business days</strong> of booking.';
+      if (lead === '3') leadRule = 'They were required to give you a written quote within <strong>1 business day</strong> of booking.';
+      else if (lead === '2') leadRule = 'Walk-ins under 3 days don&rsquo;t get an automatic quote—always ask for one in writing before treatment.';
+
+      const box = document.getElementById('gfe-result');
+      if (eligible) {
+        box.className = 'mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950';
+        box.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-sm font-bold">You Can Legally Fight This Extra Charge</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900">+${fmtUSD(diff)} over quote</span>
+          </div>
+          <p class="text-sm mt-2">Because your bill jumped by <strong>${fmtUSD(diff)}</strong> (at least $400 over your written quote), you can file a federal dispute within 120 days of getting the bill. It costs $25 to file, and that $25 comes off your bill if you win.</p>
+          <p class="text-xs mt-2 text-emerald-800">${leadRule}</p>
+        `;
+      } else if (diff > 0) {
+        box.className = 'mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-950';
+        box.innerHTML = `
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-sm font-bold">Under the $400 Federal Dispute Limit</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-200 text-amber-900">+${fmtUSD(diff)} over quote</span>
+          </div>
+          <p class="text-sm mt-2">Your bill is ${fmtUSD(diff)} over the quote—just under the $400 federal cutoff. Still send your written quote to billing and ask them to match it.</p>
+          <p class="text-xs mt-2 text-amber-800">${leadRule}</p>
+        `;
+      } else {
+        box.className = 'mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-slate-900';
+        box.innerHTML = `
+          <div class="text-sm font-bold">Bill Matches or Is Below Your Quote</div>
+          <p class="text-sm mt-1">No overcharge over your written estimate. ${leadRule}</p>
+        `;
+      }
+    }
+
+    ['gfe-estimate', 'gfe-billed', 'gfe-lead'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderGfe);
+      document.getElementById(id).addEventListener('change', renderGfe);
+    });
+
+    // Panel 3: Collections Defense
+    const banStates = new Set([
+      'California', 'Colorado', 'Connecticut', 'Delaware', 'District of Columbia',
+      'Illinois', 'Maine', 'Maryland', 'Minnesota', 'New Jersey',
+      'New York', 'Oregon', 'Rhode Island', 'Vermont', 'Virginia', 'Washington'
+    ]);
+    const litigatedStates = new Set(['Colorado', 'Minnesota']);
+    const allStates = [
+      'Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware',
+      'District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa',
+      'Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota',
+      'Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey',
+      'New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon',
+      'Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah',
+      'Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'
+    ];
+    const stateSelect = document.getElementById('col-state');
+    stateSelect.innerHTML = allStates.map((st) => `<option value="${st}" ${st === 'New Jersey' ? 'selected' : ''}>${st}</option>`).join('');
+
+    function renderCollections() {
+      const st = stateSelect.value;
+      const bal = Math.max(0, Number(document.getElementById('col-balance').value) || 0);
+      const pay = Math.max(0, Number(document.getElementById('col-weekly-pay').value) || 0);
+
+      const hasStateBan = banStates.has(st);
+      const isLitigated = litigatedStates.has(st);
+      const under500 = bal > 0 && bal < 500;
+
+      let creditTitle = 'Can Hit Credit After 1 Year';
+      let creditClass = 'border-amber-200 bg-amber-50 text-amber-950';
+      let creditDesc = `${st} does not ban medical debt from credit reports. Unpaid bills of ${fmtUSD(bal)} can appear after 365 days—use the proof-of-debt letter below and apply for hospital aid first.`;
+
+      if (under500) {
+        creditTitle = 'Blocked From Credit Reports';
+        creditClass = 'border-emerald-200 bg-emerald-50 text-emerald-950';
+        creditDesc = 'All three major credit bureaus exclude unpaid medical bills under $500 nationwide. If it shows up, dispute it immediately.';
+      } else if (hasStateBan) {
+        creditTitle = 'Blocked by State Law';
+        creditClass = 'border-emerald-200 bg-emerald-50 text-emerald-950';
+        creditDesc = `${st} bans or restricts medical debt from appearing on credit reports.${isLitigated ? ' (Note: Industry lawsuits are active here, so save written proof.)' : ''}`;
+      }
+
+      const max25 = pay * 0.25;
+      const excessFloor = Math.max(0, pay - 217.5);
+      const federalMaxGarnish = Math.min(max25, excessFloor);
+      const protectedPay = pay - federalMaxGarnish;
+
+      document.getElementById('col-result').innerHTML = `
+        <div class="rounded-xl border p-4 ${creditClass}">
+          <div class="text-xs font-semibold uppercase tracking-wide opacity-80">Your Credit Report</div>
+          <div class="text-lg font-bold mt-1">${creditTitle}</div>
+          <p class="text-xs mt-1.5 leading-relaxed">${creditDesc}</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-slate-900">
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Your Paycheck Protection</div>
+          <div class="text-lg font-bold mt-1">${fmtUSD(protectedPay)}/wk is protected</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Even if sued and losing in court, federal law caps garnishment at <strong>${fmtUSD(federalMaxGarnish)}/wk</strong> here (many states protect even more). <strong>Never ignore a court summons</strong>, and don&rsquo;t make a partial payment on an old debt without checking your state&rsquo;s time limit.</p>
+        </div>
+      `;
+    }
+
+    ['col-state', 'col-balance', 'col-weekly-pay'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderCollections);
+      document.getElementById(id).addEventListener('change', renderCollections);
+    });
+
+    // Panel 4: Audit Checklist
+    const auditItems = [
+      { id: 'item-1', title: 'Ask for an itemized bill (not just a total)', desc: 'Never pay a bill that just shows a dollar amount. Ask for every procedure code and charge listed line by line.' },
+      { id: 'item-2', title: 'Look for double charges', desc: 'Check if the same blood test, X-ray, or room fee was billed twice on the same day.' },
+      { id: 'item-3', title: 'Watch for split-up charges', desc: 'Sometimes one test or procedure gets broken into multiple separate fees to make the bill bigger.' },
+      { id: 'item-4', title: 'Check separate doctor vs. hospital bills', desc: 'ER doctors or radiologists often bill separately from the hospital—ask if the hospital\'s free-care program covers them too.' },
+      { id: 'item-5', title: 'Never pay full "sticker price"', desc: 'Hospital list prices are often 3x to 10x higher than what insurance pays. Always ask for the insured-rate or cash-pay price.' },
+      { id: 'item-6', title: 'Put everything in writing', desc: 'Use the patient portal or email so there is a timestamp proving you asked for an itemized bill or financial help.' }
+    ];
+    let auditChecked = new Set();
+
+    function renderAudit() {
+      const container = document.getElementById('audit-list');
+      container.innerHTML = auditItems.map((item) => {
+        const isChecked = auditChecked.has(item.id);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border ${isChecked ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-white'} cursor-pointer hover:bg-slate-50 transition">
+            <input type="checkbox" data-audit="${item.id}" ${isChecked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900" />
+            <div>
+              <div class="text-sm font-semibold ${isChecked ? 'line-through text-slate-500' : 'text-slate-900'}">${item.title}</div>
+              <div class="text-xs text-slate-600 mt-0.5">${item.desc}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('audit-progress').textContent = `${auditChecked.size} / ${auditItems.length} done`;
+      container.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const id = cb.getAttribute('data-audit');
+          if (cb.checked) auditChecked.add(id);
+          else auditChecked.delete(id);
+          renderAudit();
+        });
+      });
+    }
+
+    document.getElementById('audit-reset').addEventListener('click', () => {
+      auditChecked.clear();
+      renderAudit();
+    });
+
+    // Copy buttons
+    document.getElementById('copy-fap-script').addEventListener('click', () => copyText(document.getElementById('fap-script-text').textContent));
+    document.getElementById('copy-gfe-script').addEventListener('click', () => copyText(document.getElementById('gfe-script-text').textContent));
+    document.getElementById('copy-fdcpa').addEventListener('click', () => copyText(document.getElementById('fdcpa-text').textContent));
+    document.getElementById('copy-pre-script').addEventListener('click', () => copyText(document.getElementById('pre-script-text').textContent));
+
+    // Init
+    renderFap();
+    renderGfe();
+    renderCollections();
+    renderAudit();
+  </script>
+</body>
+</html>

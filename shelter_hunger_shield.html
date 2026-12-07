@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food, Shelter &amp; Eviction Help — Free &amp; Immediate (2026)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn[aria-selected="true"] {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .tab-btn[data-tab="tonight"][aria-selected="true"] {
+      background-color: #059669;
+      border-color: #059669;
+    }
+    .tab-btn[data-tab="tonight"][aria-selected="false"] {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Header (Safe Space) -->
+    <header class="mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
+        <span>100% Free</span>
+        <span>&bull;</span>
+        <span>Zero Judgment</span>
+        <span>&bull;</span>
+        <span>Fine Print Exposed</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        Need Food, Shelter, or Eviction Help Right Now?
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+        If the fridge is empty, the power is threatened, or you don&rsquo;t have a safe place to sleep tonight&mdash;you don&rsquo;t have to figure this out alone. Nothing you type here is stored, and every link below goes straight to real, free help.
+      </p>
+    </header>
+
+    <!-- Situation Picker -->
+    <div class="mb-6">
+      <button type="button" class="tab-btn w-full text-left px-5 py-4 rounded-2xl text-base font-bold border-2 border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition mb-3" data-tab="tonight" aria-selected="true">
+        <div class="flex items-center justify-between gap-2">
+          <span>I Need Food or a Safe Place to Sleep Tonight</span>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 shrink-0">Start Here</span>
+        </div>
+        <div class="text-xs sm:text-sm font-normal opacity-90 mt-1">Same-day food pantries (no ID needed at most), 24/7 shelter lines, and emergency aid</div>
+      </button>
+
+      <nav aria-label="Crisis Tools" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="snap" aria-selected="false">
+          <div>1. 7-Day Emergency Food Stamps</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">Skip the 30-day SNAP wait</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="eviction" aria-selected="false">
+          <div>2. Eviction or Shutoff Notice</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">Know your rights &amp; pause shutoffs</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="fineprint" aria-selected="false">
+          <div>3. Fine Print Exposed</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">5 housing &amp; hunger myths</div>
+        </button>
+      </nav>
+    </div>
+
+    <!-- PANEL 0: Tonight / Same-Day Help -->
+    <section id="panel-tonight" class="tab-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Same-Day Food &amp; Shelter (No Waitlists Required to Call)</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Use these official, confidential resources right now:</p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-emerald-800">1. Food Tonight (Most Require Zero Paperwork)</div>
+          <h3 class="text-base font-bold text-emerald-950 mt-1">Local Food Pantries &amp; 211 Emergency Referrals</h3>
+          <p class="text-xs sm:text-sm text-emerald-900 mt-1.5 leading-relaxed">
+            Most community food pantries do <strong>not</strong> require proof of income or SNAP approval. You can also text your ZIP code to <strong>898-211</strong> or dial <strong>211</strong> 24/7 for free local food, rent, and utility help.
+          </p>
+          <div class="mt-3 flex flex-wrap gap-2.5">
+            <a href="https://www.feedingamerica.org/find-your-local-foodbank" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition">
+              Find a Food Bank Near You &rarr;
+            </a>
+            <a href="https://211.org/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-lg bg-white border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-semibold hover:bg-emerald-100 transition">
+              Open 211.org (24/7 Local Help)
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-sky-200 bg-sky-50 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-sky-800">2. Safe Place to Sleep Tonight</div>
+          <h3 class="text-base font-bold text-sky-950 mt-1">HUD Shelter Locator &amp; Local Intake</h3>
+          <p class="text-xs sm:text-sm text-sky-900 mt-1.5 leading-relaxed">
+            Search the official U.S. shelter, clothing, and transitional housing directory, or ask 211 for your county&rsquo;s <strong>Continuum of Care (CoC)</strong> emergency intake line.
+          </p>
+          <div class="mt-3">
+            <a href="https://www.hud.gov/findshelter" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 rounded-lg bg-sky-700 text-white text-xs sm:text-sm font-semibold hover:bg-sky-800 transition">
+              Open HUD Find Shelter &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-600">Veterans (24/7 Free)</div>
+            <div class="text-base font-bold text-slate-900 mt-1">1-877-424-3838 (4AID-VET)</div>
+            <p class="text-xs text-slate-600 mt-1">Free, confidential VA emergency housing &amp; support 24 hours a day.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-600">Teens &amp; Young Adults (24/7)</div>
+            <div class="text-base font-bold text-slate-900 mt-1">1-800-786-2929 (RUNAWAY)</div>
+            <p class="text-xs text-slate-600 mt-1">Free shelter referrals and safe transportation home or to safe housing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 1: 7-Day Expedited SNAP Checker -->
+    <section id="panel-snap" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Can You Get Emergency Food Stamps in 7 Days?</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Regular SNAP takes up to 30 days, but federal law requires states to issue <strong>Expedited SNAP within 7 days</strong> if you meet either rule below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+        <div>
+          <label for="sn-income" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            This Month&rsquo;s Income ($)
+          </label>
+          <input id="sn-income" type="number" min="0" step="25" value="120" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="sn-cash" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Cash &amp; Bank Balance ($)
+          </label>
+          <input id="sn-cash" type="number" min="0" step="10" value="65" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="sn-housing" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Monthly Rent + Utilities ($)
+          </label>
+          <input id="sn-housing" type="number" min="0" step="25" value="1100" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+      </div>
+
+      <div id="sn-output" class="mt-6 rounded-xl border p-4"></div>
+    </section>
+
+    <!-- PANEL 2: Eviction & Shutoff Defense -->
+    <section id="panel-eviction" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Eviction Notice or Utility Shutoff? Read This First</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Knowing the difference between a warning letter and a court order gives you crucial time.</p>
+      </div>
+
+      <div class="mt-5 space-y-4 text-sm">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950">
+          <div class="font-bold">1. A landlord&rsquo;s &ldquo;3-Day&rdquo; or &ldquo;30-Day Notice&rdquo; is NOT an eviction</div>
+          <p class="text-xs sm:text-sm mt-1 leading-relaxed">
+            You do <strong>not</strong> have to move out just because a landlord tapes a letter to your door. Only a judge can issue an eviction order, and only a sheriff/constable can remove you. Changing your locks or shutting off your heat/water without a court order is an illegal &ldquo;self-help eviction.&rdquo;
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="font-bold text-slate-900">2. Never skip a court hearing</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            If you receive official court papers, show up&mdash;even if you owe rent. Many cities have free &ldquo;Right to Counsel&rdquo; lawyers at housing court, and showing up opens emergency rental-assistance holds. Call <strong>211</strong> immediately and ask for <strong>Emergency Rental Assistance</strong> or <strong>Legal Aid</strong>.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="font-bold text-slate-900">3. Facing an Electric, Gas, or Water Shutoff?</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Ask your utility company for: (a) <strong>LIHEAP crisis assistance</strong> hold, (b) a <strong>medical-necessity shutoff protection</strong> if anyone at home relies on medical equipment/refrigerated meds, and (c) winter/extreme-weather shutoff protections in your state.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: Fine Print Exposed -->
+    <section id="panel-fineprint" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Fine Print Exposed: 5 Hunger &amp; Housing Myths</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Misinformation keeps millions of people from getting help they already qualify for.</p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Myth #1 &bull; &ldquo;Food pantries require pay stubs or ID&rdquo;</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Most community food pantries give groceries with <strong>zero proof of income</strong> and no ID required. If you need food tonight, go straight to a local pantry first.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Myth #2 &bull; &ldquo;SNAP always takes 30 days&rdquo;</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            If your cash + income is less than your rent + utilities (or under $150 income / $100 cash), federal law requires <strong>7-day Expedited SNAP</strong>. You don&rsquo;t need every document upfront to submit and start the 7-day clock.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Myth #3 &bull; &ldquo;I got a 3-day notice so I have to leave&rdquo;</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            A landlord notice is only the first legal step—not an eviction. Leaving prematurely can forfeit tenant protections and make you homeless before emergency rental aid can step in.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Myth #4 &bull; &ldquo;You need a permanent address to get help&rdquo;</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            You do <strong>not</strong> need a fixed street address to qualify for SNAP or emergency services—shelters, day centers, or general delivery can often be used for mail.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Myth #5 &bull; &ldquo;Pay $50 fee to unlock emergency grant money&rdquo;</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Real government housing, food, and utility grants <strong>never</strong> charge an application fee, processing fee, or ask for gift cards/Zelle. Anyone asking for money upfront is running a scam.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>Zero tracking. Official public resources only.</div>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://211.org/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">211.org</a>
+        <a href="https://www.hud.gov/findshelter" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">HUD Find Shelter</a>
+        <a href="https://www.feedingamerica.org/find-your-local-foodbank" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">Feeding America</a>
+        <a href="https://www.fna.usda.gov/snap/recipient/eligibility" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">USDA SNAP Rules</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        tabPanels.forEach((p) => p.classList.toggle('hidden', p.id !== 'panel-' + target));
+      });
+    });
+
+    // Panel 1: Expedited SNAP Check
+    function renderSnap() {
+      const inc = Math.max(0, Number(document.getElementById('sn-income').value) || 0);
+      const cash = Math.max(0, Number(document.getElementById('sn-cash').value) || 0);
+      const housing = Math.max(0, Number(document.getElementById('sn-housing').value) || 0);
+
+      const ruleA = inc < 150 && cash <= 100;
+      const ruleB = (inc + cash) < housing;
+      const qualifies = ruleA || ruleB;
+
+      const box = document.getElementById('sn-output');
+      if (qualifies) {
+        box.className = 'mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950';
+        box.innerHTML = `
+          <div class="text-sm font-bold">Yes &mdash; You Likely Qualify for 7-Day Expedited SNAP</div>
+          <p class="text-xs sm:text-sm mt-1.5 leading-relaxed">
+            ${ruleA ? 'Your monthly income is under $150 and cash on hand is $100 or less.' : 'Your combined monthly income + cash ($' + Math.round(inc + cash).toLocaleString('en-US') + ') is less than your monthly rent + utilities ($' + Math.round(housing).toLocaleString('en-US') + ').'}
+            Apply online or in person at your state SNAP office today—don&rsquo;t wait to gather every paper first—and tell them: <strong>&ldquo;I need Expedited SNAP processing for an immediate food emergency.&rdquo;</strong>
+          </p>
+        `;
+      } else {
+        box.className = 'mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-950';
+        box.innerHTML = `
+          <div class="text-sm font-bold">Standard SNAP (30-Day Window) + Food Pantries Today</div>
+          <p class="text-xs sm:text-sm mt-1.5 leading-relaxed">
+            You may not meet the federal 7-day fast-track cutoff, but you can still apply for regular monthly SNAP benefits right away while using local food pantries (see the Start Here tab) to cover groceries this week.
+          </p>
+        `;
+      }
+    }
+
+    ['sn-income', 'sn-cash', 'sn-housing'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderSnap);
+    });
+
+    renderSnap();
+  </script>
+</body>
+</html>

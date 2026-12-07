@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home &amp; Auto Insurance Shield — Free &amp; No Broker Spam (2026)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn[aria-selected="true"] {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .tab-btn[data-tab="claim"][aria-selected="true"] {
+      background-color: #059669;
+      border-color: #059669;
+    }
+    .tab-btn[data-tab="claim"][aria-selected="false"] {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
+        <span>100% Free</span>
+        <span>&bull;</span>
+        <span>Zero Lead-Selling</span>
+        <span>&bull;</span>
+        <span>Fine Print Exposed</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        Home or Auto Insurance Jumping Again? Stop Paying Hidden Traps
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+        Home insurance has climbed <strong>46% since 2021</strong> (averaging ~$2,872&ndash;$3,057/yr). Before you file a small claim or auto-renew, run the math below&mdash;zero quote-spam, nothing stored.
+      </p>
+    </header>
+
+    <!-- Navigation -->
+    <div class="mb-6">
+      <button type="button" class="tab-btn w-full text-left px-5 py-4 rounded-2xl text-base font-bold border-2 border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition mb-3" data-tab="claim" aria-selected="true">
+        <div class="flex items-center justify-between gap-2">
+          <span>Should I File This Small Claim or Pay Cash?</span>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 shrink-0">Start Here</span>
+        </div>
+        <div class="text-xs sm:text-sm font-normal opacity-90 mt-1">Compare what insurance actually pays you vs. 3 years of higher premiums</div>
+      </button>
+
+      <nav aria-label="Insurance Tools" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="cut" aria-selected="false">
+          <div>1. 6 Ways to Cut Renewal</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">Beat 2026 loyalty hikes</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="fineprint" aria-selected="false">
+          <div>2. Fine Print Exposed</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">5 hidden policy traps</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="scripts" aria-selected="false">
+          <div>3. Copy-Paste Scripts</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">Request hidden discounts</div>
+        </button>
+      </nav>
+    </div>
+
+    <!-- PANEL 0: Small Claim vs Cash -->
+    <section id="panel-claim" class="tab-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Small-Claim Trap Calculator</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Filing a single weather claim raises home rates by a <strong>10.2% median</strong> (and up to <strong>36%</strong> in high-penalty states) for years.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+        <div>
+          <label for="ins-prem" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Current Yearly Premium ($)
+          </label>
+          <input id="ins-prem" type="number" min="0" step="100" value="2900" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="ins-ded" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Your Deductible ($)
+          </label>
+          <input id="ins-ded" type="number" min="0" step="250" value="1000" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="ins-dmg" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Estimated Repair Cost ($)
+          </label>
+          <input id="ins-dmg" type="number" min="0" step="100" value="1600" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+      </div>
+
+      <div id="ins-output" class="mt-6 space-y-4"></div>
+    </section>
+
+    <!-- PANEL 1: 6 Ways to Cut Renewal -->
+    <section id="panel-cut" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">6 Ways to Lower Your Renewal Without Gutting Coverage</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Half of 2026 rate filings slowed below 1%, meaning shopping around beats renewals again.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="ins-progress" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 6 done</span>
+          <button type="button" id="ins-reset" class="text-xs font-semibold text-slate-500 hover:text-slate-900 underline">Reset</button>
+        </div>
+      </div>
+      <div id="ins-list" class="mt-4 space-y-3"></div>
+    </section>
+
+    <!-- PANEL 2: Fine Print Exposed -->
+    <section id="panel-fineprint" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Fine Print Exposed: 5 Insurance Traps</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Policy changes insurers slip into renewal packets in tiny print.</p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #1 &bull; Calling Just to &ldquo;Ask If It&rsquo;s Covered&rdquo;</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Even a $0-paid phone inquiry can go on your permanent CLUE claim history</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Calling your insurer&rsquo;s claims line to ask whether damage is covered often opens a $0 claim record on your CLUE report—raising your renewal rate anyway. Read your policy PDF or get a contractor estimate <em>before</em> calling claims.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #2 &bull; Actual Cash Value (ACV) Roof Switch</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Your roof quietly drops from &ldquo;Replacement Cost&rdquo; to depreciated value</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            On roofs over 10&ndash;15 years old, many insurers swap Replacement Cost for ACV—meaning after a storm, they only pay a fraction of a new roof and leave you with $15,000+ out of pocket.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #3 &bull; Percentage Wind / Hail Deductibles</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">A &ldquo;2% deductible&rdquo; is $7,000 on a $350,000 home—not $1,000</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Check the declarations page for separate 1%&ndash;5% wind/hail/hurricane deductibles calculated on your total dwelling limit, not a flat dollar figure.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #4 &bull; Force-Placed Mortgage Insurance</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Costs 2x&ndash;4x more and protects only the bank, not your belongings</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            If your home policy lapses, your mortgage servicer buys force-placed coverage and bills your escrow. Always replace a dropped policy before the lender&rsquo;s deadline.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #5 &bull; The &ldquo;Loyalty Penalty&rdquo;</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Staying with the same insurer for 5+ years often costs more than switching</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Long-term customers frequently absorb larger automatic renewal hikes than new-customer quotes. Getting 3 competing quotes every 12&ndash;24 months keeps rates honest.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: Scripts -->
+    <section id="panel-scripts" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Copy-Paste Agent &amp; Renewal Scripts</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Send these to your current agent before renewal day.</p>
+      </div>
+      <div id="ins-scripts" class="mt-5 space-y-4"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>Zero tracking. Zero quote-broker spam.</div>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://www.nerdwallet.com/insurance/homeowners/home-insurance-pricing-report-2026" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">2026 Home Insurance Report</a>
+        <a href="https://insurancenewsnet.com/oarticle/the-states-where-home-insurance-is-becoming-unaffordable-in-2026" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">2026 State Premium Data</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied
+  </div>
+
+  <script>
+    function fmtUSD(val) {
+      return '$' + Math.round(val).toLocaleString('en-US');
+    }
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        tabPanels.forEach((p) => p.classList.toggle('hidden', p.id !== 'panel-' + target));
+      });
+    });
+
+    // Toast & Copy
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied');
+      } catch (e) {
+        showToast('Select text to copy');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Panel 0: Claim Math
+    function renderClaim() {
+      const prem = Math.max(0, Number(document.getElementById('ins-prem').value) || 0);
+      const ded = Math.max(0, Number(document.getElementById('ins-ded').value) || 0);
+      const dmg = Math.max(0, Number(document.getElementById('ins-dmg').value) || 0);
+
+      const payout = Math.max(0, dmg - ded);
+      const hike3yrMedian = prem * 0.102 * 3;
+      const hike3yrHigh = prem * 0.36 * 3;
+
+      let cardClass = 'border-emerald-200 bg-emerald-50 text-emerald-950';
+      let headline = 'Filing Likely Makes Sense (Major Loss)';
+      let note = `Insurance would pay roughly <strong>${fmtUSD(payout)}</strong> after your deductible, which exceeds the typical 3-year rate surcharge (${fmtUSD(hike3yrMedian)} median).`;
+
+      if (payout <= 0) {
+        cardClass = 'border-rose-200 bg-rose-50 text-rose-950';
+        headline = 'Do NOT File &mdash; Damage Is At or Below Your Deductible';
+        note = 'Insurance will pay <strong>$0</strong>, and even calling to ask about it can put a $0 inquiry on your claim history.';
+      } else if (payout < hike3yrMedian) {
+        cardClass = 'border-rose-200 bg-rose-50 text-rose-950';
+        headline = 'Small-Claim Trap &mdash; Paying Cash Likely Saves Money';
+        note = `You would only net <strong>${fmtUSD(payout)}</strong> after your deductible, while a single claim adds roughly <strong>${fmtUSD(hike3yrMedian)}</strong> (10.2% median) to <strong>${fmtUSD(hike3yrHigh)}</strong> (36% in steep states) over 3 years.`;
+      } else if (payout < hike3yrHigh) {
+        cardClass = 'border-amber-200 bg-amber-50 text-amber-950';
+        headline = 'Borderline &mdash; Get a Cash Repair Quote First';
+        note = `Your net payout is <strong>${fmtUSD(payout)}</strong>, while 3-year rate hikes range from <strong>${fmtUSD(hike3yrMedian)}</strong> to <strong>${fmtUSD(hike3yrHigh)}</strong>. Ask a contractor for a cash price before opening a claim.`;
+      }
+
+      document.getElementById('ins-output').innerHTML = `
+        <div class="rounded-xl border p-4 ${cardClass}">
+          <div class="text-sm font-bold">${headline}</div>
+          <p class="text-xs sm:text-sm mt-1.5 leading-relaxed">${note}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Net Insurance Check</div>
+            <div class="text-xl font-bold text-slate-900 mt-1">${fmtUSD(payout)}</div>
+            <div class="text-xs text-slate-600 mt-1">${fmtUSD(dmg)} repair minus ${fmtUSD(ded)} deductible</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Est. 3-Year Surcharge Risk</div>
+            <div class="text-xl font-bold text-slate-900 mt-1">${fmtUSD(hike3yrMedian)} &ndash; ${fmtUSD(hike3yrHigh)}</div>
+            <div class="text-xs text-slate-600 mt-1">Based on 10.2% median to 36% high-penalty state hike</div>
+          </div>
+        </div>
+      `;
+    }
+
+    ['ins-prem', 'ins-ded', 'ins-dmg'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderClaim);
+    });
+
+    // Panel 1: 6-step checklist
+    const cutItems = [
+      { id: 'i1', title: 'Get 3 competing quotes 30 days before renewal', desc: 'Half of 2026 insurer filings slowed under 1%, making competing quotes much more likely to beat loyalty renewals.' },
+      { id: 'i2', title: 'Test raising your deductible from $1,000 to $2,500', desc: 'Since you should not file small claims anyway, a $2,500 deductible often cuts annual premiums 10%–20%.' },
+      { id: 'i3', title: 'Ask for roof, wind, smart-water-shutoff & alarm credits', desc: 'Many insurers give 5%–15% discounts for impact-resistant roofs, leak sensors, or monitored alarms.' },
+      { id: 'i4', title: 'Update annual auto mileage & drop duplicate roadside/rental', desc: 'If you drive under 7,500 miles/yr or already have roadside via a credit card/AAA, strip the duplicate add-ons.' },
+      { id: 'i5', title: 'Check your free LexisNexis CLUE report for errors', desc: 'Wrong claims or previous-owner losses sometimes stick to your property record and inflate quotes.' },
+      { id: 'i6', title: 'Verify Replacement Cost vs. ACV on your roof', desc: 'Make sure savings come from discounts and deductibles—not a hidden downgrade to a depreciated roof payout.' }
+    ];
+    let cutDone = new Set();
+
+    function renderCut() {
+      const box = document.getElementById('ins-list');
+      box.innerHTML = cutItems.map((it) => {
+        const done = cutDone.has(it.id);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border ${done ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-white'} cursor-pointer hover:bg-slate-50 transition">
+            <input type="checkbox" data-iid="${it.id}" ${done ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900" />
+            <div>
+              <div class="text-sm font-semibold ${done ? 'line-through text-slate-500' : 'text-slate-900'}">${it.title}</div>
+              <div class="text-xs text-slate-600 mt-0.5">${it.desc}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('ins-progress').textContent = `${cutDone.size} / ${cutItems.length} done`;
+      box.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const id = cb.getAttribute('data-iid');
+          if (cb.checked) cutDone.add(id);
+          else cutDone.delete(id);
+          renderCut();
+        });
+      });
+    }
+
+    document.getElementById('ins-reset').addEventListener('click', () => {
+      cutDone.clear();
+      renderCut();
+    });
+
+    // Panel 3: Scripts
+    const scripts = [
+      {
+        title: '1. Request Mitigation Credits & Deductible Comparison',
+        body: `Subject: Renewal Review & Discount Audit — Policy #[POLICY_NUMBER]\n\nHello,\n\nBefore my policy renews on [RENEWAL_DATE], please run a full discount audit and send me revised quotes showing:\n1. What my annual premium drops to with a $2,500 deductible;\n2. Any unapplied credits for roof age/material, wind mitigation, smart water-leak shutoff, or security sensors; and\n3. Confirmation that my roof remains covered at Replacement Cost (not ACV).\n\nThank you,\n[YOUR_NAME]`
+      },
+      {
+        title: '2. Auto Policy Low-Mileage & Add-On Audit',
+        body: `Subject: Auto Policy Rate Review — Policy #[POLICY_NUMBER]\n\nHello,\n\nMy current annual mileage is [MILES_PER_YEAR] miles per year. Please update my mileage rating, remove duplicate roadside assistance and rental-reimbursement add-ons, and check all eligible telematics or safe-driver discounts prior to renewal.\n\nThank you,\n[YOUR_NAME]`
+      }
+    ];
+
+    function renderScripts() {
+      const box = document.getElementById('ins-scripts');
+      box.innerHTML = scripts.map((s, i) => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="text-sm font-bold text-slate-900">${s.title}</h3>
+            <button type="button" data-copy="${i}" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition shrink-0">Copy</button>
+          </div>
+          <pre class="whitespace-pre-wrap text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-3 font-sans leading-relaxed">${s.body}</pre>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('button[data-copy]').forEach((b) => {
+        b.addEventListener('click', () => copyText(scripts[Number(b.getAttribute('data-copy'))].body));
+      });
+    }
+
+    renderClaim();
+    renderCut();
+    renderScripts();
+  </script>
+</body>
+</html>

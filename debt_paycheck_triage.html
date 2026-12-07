@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paycheck &amp; Debt Triage — Free &amp; Plain English (2026)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn[aria-selected="true"] {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .tab-btn[data-tab="triage"][aria-selected="true"] {
+      background-color: #059669;
+      border-color: #059669;
+    }
+    .tab-btn[data-tab="triage"][aria-selected="false"] {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Header (Safe Space) -->
+    <header class="mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
+        <span>100% Free</span>
+        <span>&bull;</span>
+        <span>No Loan Ads</span>
+        <span>&bull;</span>
+        <span>Fine Print Exposed</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        Short Before Payday or Drowning in 21% Interest?
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+        Nearly <strong>half of U.S. families</strong> are stretched past basic living costs right now. Nothing you enter here leaves your device, and we don&rsquo;t push credit cards or consolidation loans&mdash;just clear math to protect your roof, utilities, and paycheck.
+      </p>
+    </header>
+
+    <!-- Situation Picker -->
+    <div class="mb-6">
+      <button type="button" class="tab-btn w-full text-left px-5 py-4 rounded-2xl text-base font-bold border-2 border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition mb-3" data-tab="triage" aria-selected="true">
+        <div class="flex items-center justify-between gap-2">
+          <span>I&rsquo;m Short Cash Before My Next Paycheck &mdash; What Do I Pay First?</span>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 shrink-0">Start Here</span>
+        </div>
+        <div class="text-xs sm:text-sm font-normal opacity-90 mt-1">Sort your bills in 30 seconds so you never lose housing or power over a credit card bill</div>
+      </button>
+
+      <nav aria-label="Debt Tools" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="avalanche" aria-selected="false">
+          <div>1. Which debt bleeds fastest?</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">See real interest saved</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="fineprint" aria-selected="false">
+          <div>2. Fine print exposed</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">5 paycheck &amp; APR traps</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="scripts" aria-selected="false">
+          <div>3. Copy-paste scripts</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">Lower APR or pause a bill</div>
+        </button>
+      </nav>
+    </div>
+
+    <!-- PANEL 0: Paycheck-Gap Triage -->
+    <section id="panel-triage" class="tab-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Emergency Paycheck Triage (Protect Your 4 Walls First)</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Enter what cash you have right now and what is due before your next paycheck.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+        <div class="sm:col-span-2">
+          <label for="tr-cash" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Cash Available Until Next Paycheck ($)
+          </label>
+          <input id="tr-cash" type="number" min="0" step="25" value="1450" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="tr-rent" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Rent / Mortgage Due ($)
+          </label>
+          <input id="tr-rent" type="number" min="0" step="25" value="950" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="tr-util" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Utilities (Electric / Water / Gas) ($)
+          </label>
+          <input id="tr-util" type="number" min="0" step="10" value="180" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="tr-food" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Groceries &amp; Essential Meds ($)
+          </label>
+          <input id="tr-food" type="number" min="0" step="10" value="240" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="tr-car" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Gas / Transit / Car Payment to Get to Work ($)
+          </label>
+          <input id="tr-car" type="number" min="0" step="10" value="190" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="tr-unsecured" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Credit Cards / Personal Loans / Medical Bills Due ($)
+          </label>
+          <input id="tr-unsecured" type="number" min="0" step="10" value="320" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+      </div>
+
+      <div id="tr-output" class="mt-6 space-y-3"></div>
+    </section>
+
+    <!-- PANEL 1: Which Debt Bleeds Fastest -->
+    <section id="panel-avalanche" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Which Debt Bleeds You Fastest?</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Edit the balances and interest rates below to see how much interest you save by targeting the highest APR first.</p>
+      </div>
+
+      <div class="mt-5 space-y-3">
+        <div class="grid grid-cols-12 gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500 px-1">
+          <div class="col-span-5">Debt Name</div>
+          <div class="col-span-3">Balance ($)</div>
+          <div class="col-span-2">APR (%)</div>
+          <div class="col-span-2">Min/mo ($)</div>
+        </div>
+        <div id="debt-rows" class="space-y-2"></div>
+
+        <div class="pt-2">
+          <label for="av-extra" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Extra Monthly Amount You Can Put Toward Debt ($)
+          </label>
+          <input id="av-extra" type="number" min="0" step="25" value="150" class="w-full sm:w-56 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+      </div>
+
+      <div id="av-output" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- PANEL 2: Fine Print Exposed -->
+    <section id="panel-fineprint" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Fine Print Exposed: 5 Debt &amp; Paycheck Traps</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">How lenders keep people stuck paying interest for years without realizing it.</p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #1 &bull; The Minimum-Payment Treadmill</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Paying only the minimum on a 21% card takes 20+ years</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Most credit cards set minimum payments at ~1% of the balance plus interest. Almost every dollar goes straight to interest, keeping you paying back 2x&ndash;3x what you borrowed.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #2 &bull; &ldquo;0% Buy Now, Pay Later&rdquo; Stacking</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Four &ldquo;harmless&rdquo; $40 splits drain your next paycheck at once</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            BNPL apps auto-draft every 2 weeks. Stacking multiple plans triggers cascading bank overdraft fees ($35 each) that cost more than a high-APR card.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #3 &bull; &ldquo;0% Balance Transfer&rdquo; Fine Print</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Upfront 3%&ndash;5% fee + instant rate spike if you&rsquo;re 1 day late</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            A 5% fee on $6,000 costs $300 on day one&mdash;and missing a single minimum payment cancels the promo rate and jumps you to 25%+ APR.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #4 &bull; Paycheck Advance &ldquo;Tips&rdquo;</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">&ldquo;No-interest&rdquo; cash advance apps still equal 200%+ APR</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            A $5 instant-transfer fee plus a $5 &ldquo;tip&rdquo; on a $100 advance for 7 days is effectively over 500% annualized interest—and locks you into borrowing from next week&rsquo;s check every Friday.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #5 &bull; Paying Credit Cards Before Rent or Power</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Credit card companies cannot evict you or shut off your heat</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Never starve groceries, rent, utilities, or work transportation to stay current on an unsecured credit card. Call the card company for a hardship plan instead.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: Copy-Paste Scripts -->
+    <section id="panel-scripts" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Copy-Paste Scripts to Buy Breathing Room</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Lenders rarely advertise hardship programs—you have to ask directly.</p>
+      </div>
+      <div id="scripts-box" class="mt-5 space-y-4"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>Zero affiliate links. Zero data stored.</div>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://www.urban.org/data-tools/american-affordability-tracker" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">Urban Institute Affordability Data</a>
+        <a href="https://www.creditkarma.com/about/commentary/consumer-financial-health-report-2026" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">2026 Financial Health Report</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied
+  </div>
+
+  <script>
+    function fmtUSD(val) {
+      return '$' + Math.round(val).toLocaleString('en-US');
+    }
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        tabPanels.forEach((p) => p.classList.toggle('hidden', p.id !== 'panel-' + target));
+      });
+    });
+
+    // Toast & Copy
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied');
+      } catch (e) {
+        showToast('Select text to copy');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Panel 0: Paycheck Triage
+    function renderTriage() {
+      const cash = Math.max(0, Number(document.getElementById('tr-cash').value) || 0);
+      const rent = Math.max(0, Number(document.getElementById('tr-rent').value) || 0);
+      const util = Math.max(0, Number(document.getElementById('tr-util').value) || 0);
+      const food = Math.max(0, Number(document.getElementById('tr-food').value) || 0);
+      const car = Math.max(0, Number(document.getElementById('tr-car').value) || 0);
+      const unsec = Math.max(0, Number(document.getElementById('tr-unsecured').value) || 0);
+
+      const fourWalls = rent + util + food + car;
+      const totalAll = fourWalls + unsec;
+      const afterWalls = cash - fourWalls;
+      const afterAll = cash - totalAll;
+
+      let html = '';
+      if (afterAll >= 0) {
+        html = `
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950">
+            <div class="text-sm font-bold">You Can Cover All Bills This Cycle (+${fmtUSD(afterAll)} buffer)</div>
+            <p class="text-xs sm:text-sm mt-1">Pay your 4 Survival Walls (${fmtUSD(fourWalls)}) first, then pay the ${fmtUSD(unsec)} in debt/bills. Put any leftover toward your highest-APR debt in Tab 1.</p>
+          </div>
+        `;
+      } else if (afterWalls >= 0) {
+        html = `
+          <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-950">
+            <div class="text-sm font-bold">Pay Your 4 Walls First &mdash; ${fmtUSD(afterWalls)} Left for Other Bills</div>
+            <p class="text-xs sm:text-sm mt-1.5 leading-relaxed">You have enough for Rent, Utilities, Food/Meds, and Work Transit (<strong>${fmtUSD(fourWalls)}</strong>). You are short <strong>${fmtUSD(Math.abs(afterAll))}</strong> on cards/loans/medical bills. <strong>Do not borrow at 200%+ payday rates</strong>—call those lenders using the Tab 3 Hardship Script to pause or reduce this month&rsquo;s payment.</p>
+          </div>
+        `;
+      } else {
+        html = `
+          <div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-rose-950">
+            <div class="text-sm font-bold">Survival Alert: Short ${fmtUSD(Math.abs(afterWalls))} on Basic Essentials</div>
+            <p class="text-xs sm:text-sm mt-1.5 leading-relaxed">Freeze all ${fmtUSD(unsec)} in credit card/medical payments right now. Priority order for your ${fmtUSD(cash)}: <strong>1) Food/Meds (${fmtUSD(food)})</strong>, <strong>2) Rent (${fmtUSD(rent)})</strong>, <strong>3) Utilities (${fmtUSD(util)})</strong>, <strong>4) Work Transit (${fmtUSD(car)})</strong>. Send the Tab 3 extension script to your landlord/utility and call <strong>211</strong> for emergency local utility/food aid.</p>
+          </div>
+        `;
+      }
+      document.getElementById('tr-output').innerHTML = html;
+    }
+
+    ['tr-cash', 'tr-rent', 'tr-util', 'tr-food', 'tr-car', 'tr-unsecured'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderTriage);
+    });
+
+    // Panel 1: Avalanche Simulator
+    let debts = [
+      { name: 'Credit Card', bal: 5200, apr: 21.4, min: 145 },
+      { name: 'Auto Loan', bal: 9500, apr: 8.5, min: 260 },
+      { name: 'Student Loan', bal: 14000, apr: 6.0, min: 160 }
+    ];
+
+    function renderDebtInputs() {
+      const box = document.getElementById('debt-rows');
+      box.innerHTML = debts.map((d, i) => `
+        <div class="grid grid-cols-12 gap-2 items-center">
+          <input type="text" data-idx="${i}" data-field="name" value="${d.name}" class="col-span-5 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm" />
+          <input type="number" min="0" step="100" data-idx="${i}" data-field="bal" value="${d.bal}" class="col-span-3 rounded-lg border border-slate-300 px-2 py-1.5 text-xs sm:text-sm" />
+          <input type="number" min="0" max="99" step="0.1" data-idx="${i}" data-field="apr" value="${d.apr}" class="col-span-2 rounded-lg border border-slate-300 px-2 py-1.5 text-xs sm:text-sm" />
+          <input type="number" min="0" step="5" data-idx="${i}" data-field="min" value="${d.min}" class="col-span-2 rounded-lg border border-slate-300 px-2 py-1.5 text-xs sm:text-sm" />
+        </div>
+      `).join('');
+
+      box.querySelectorAll('input').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const i = Number(inp.getAttribute('data-idx'));
+          const f = inp.getAttribute('data-field');
+          debts[i][f] = f === 'name' ? inp.value : Math.max(0, Number(inp.value) || 0);
+          renderAvalanche();
+        });
+      });
+    }
+
+    function simulatePayoff(debtList, extraMonthly) {
+      let state = debtList.map((d) => ({ ...d })).filter((d) => d.bal > 0);
+      let months = 0;
+      let totalInterest = 0;
+      const maxMonths = 360;
+
+      while (state.some((d) => d.bal > 0.01) && months < maxMonths) {
+        months++;
+        // Accrue monthly interest
+        state.forEach((d) => {
+          if (d.bal > 0) {
+            const interest = d.bal * (d.apr / 100 / 12);
+            totalInterest += interest;
+            d.bal += interest;
+          }
+        });
+        // Pay minimums first, freed minimums roll into extra pool
+        let pool = extraMonthly;
+        state.forEach((d) => {
+          if (d.bal > 0) {
+            const pay = Math.min(d.bal, d.min);
+            d.bal -= pay;
+            if (pay < d.min) pool += (d.min - pay);
+          } else {
+            pool += d.min;
+          }
+        });
+        // Apply extra pool to highest-APR active debt
+        const active = state.filter((d) => d.bal > 0.01).sort((a, b) => b.apr - a.apr);
+        for (const target of active) {
+          if (pool <= 0) break;
+          const pay = Math.min(target.bal, pool);
+          target.bal -= pay;
+          pool -= pay;
+        }
+      }
+      return { months, totalInterest, capped: months >= maxMonths };
+    }
+
+    function renderAvalanche() {
+      const extra = Math.max(0, Number(document.getElementById('av-extra').value) || 0);
+      const base = simulatePayoff(debts, 0);
+      const boosted = simulatePayoff(debts, extra);
+      const saved = Math.max(0, base.totalInterest - boosted.totalInterest);
+      const topDebt = [...debts].filter((d) => d.bal > 0).sort((a, b) => b.apr - a.apr)[0];
+
+      document.getElementById('av-output').innerHTML = `
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Minimums Only</div>
+          <div class="text-xl font-bold text-slate-900 mt-1">${base.capped ? '30+ yrs' : base.months + ' months'}</div>
+          <div class="text-xs text-slate-600 mt-1">Interest paid: <strong>${fmtUSD(base.totalInterest)}</strong></div>
+        </div>
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950">
+          <div class="text-xs font-semibold uppercase tracking-wide opacity-80">Highest-APR First (+${fmtUSD(extra)}/mo)</div>
+          <div class="text-xl font-bold mt-1">${boosted.capped ? '30+ yrs' : boosted.months + ' months'}</div>
+          <div class="text-xs mt-1">Saves <strong>${fmtUSD(saved)}</strong> in interest${topDebt ? ` (Target <strong>${topDebt.name}</strong> at ${topDebt.apr}% first)` : ''}.</div>
+        </div>
+      `;
+    }
+
+    document.getElementById('av-extra').addEventListener('input', renderAvalanche);
+
+    // Panel 3: Scripts
+    const scripts = [
+      {
+        title: '1. Credit Card Hardship / Lower-APR Script (Call or Chat)',
+        body: `Hello, I am experiencing a temporary financial squeeze and want to avoid missing payments. Before I fall behind, what internal Hardship Program or temporary APR reduction do you offer for 6 to 12 months? I can pay $[AFFORDABLE_AMOUNT] per month if you can lower my interest rate.`
+      },
+      {
+        title: '2. Utility / Landlord 14-Day Bridge Notice',
+        body: `Hello, I am writing ahead of the due date on [DUE_DATE] to let you know my paycheck arrives on [PAYDAY_DATE]. I am prioritizing this essential bill and will pay $[AMOUNT] on [PAYDAY_DATE]. Please confirm a short grace period without late shutoff or penalty.`
+      },
+      {
+        title: '3. Auto / Student Loan Temporary Forbearance Request',
+        body: `Hello, my account is #[ACCOUNT_NUMBER]. Due to a short-term cashflow gap, I am requesting a 30-day payment deferral or income-driven forbearance so my account stays in good standing. Please send confirmation in writing.`
+      }
+    ];
+
+    function renderScripts() {
+      const box = document.getElementById('scripts-box');
+      box.innerHTML = scripts.map((s, i) => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="text-sm font-bold text-slate-900">${s.title}</h3>
+            <button type="button" data-copy="${i}" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition shrink-0">Copy</button>
+          </div>
+          <pre class="whitespace-pre-wrap text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-3 font-sans leading-relaxed">${s.body}</pre>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('button[data-copy]').forEach((b) => {
+        b.addEventListener('click', () => copyText(scripts[Number(b.getAttribute('data-copy'))].body));
+      });
+    }
+
+    // Init
+    renderTriage();
+    renderDebtInputs();
+    renderAvalanche();
+    renderScripts();
+  </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cost-Shock &amp; Inflation Buffer — Free &amp; No Spin (2026)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn[aria-selected="true"] {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .tab-btn[data-tab="buffer"][aria-selected="true"] {
+      background-color: #059669;
+      border-color: #059669;
+    }
+    .tab-btn[data-tab="buffer"][aria-selected="false"] {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
+        <span>100% Free</span>
+        <span>&bull;</span>
+        <span>Zero Politics / Zero Spin</span>
+        <span>&bull;</span>
+        <span>Fine Print Exposed</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        Why Everything Costs More Right Now&mdash;And How to Cut Your Monthly Bleed
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+        War-driven fuel shocks, tariffs, and utility spikes pushed 2026 inflation to <strong>5.1%</strong>. Separate real physical cost increases from retail padding and build a practical monthly buffer below.
+      </p>
+    </header>
+
+    <!-- Navigation -->
+    <div class="mb-6">
+      <button type="button" class="tab-btn w-full text-left px-5 py-4 rounded-2xl text-base font-bold border-2 border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition mb-3" data-tab="buffer" aria-selected="true">
+        <div class="flex items-center justify-between gap-2">
+          <span>Cut My Monthly Fuel, Power &amp; Grocery Bill Right Now</span>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 shrink-0">Start Here</span>
+        </div>
+        <div class="text-xs sm:text-sm font-normal opacity-90 mt-1">Enter what you spend each month to see where the 2026 squeeze hits and how much you can claw back</div>
+      </button>
+
+      <nav aria-label="Cost Shock Tools" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="drivers" aria-selected="false">
+          <div>1. Real Shock vs. Markup</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">What&rsquo;s actually moving prices</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="fineprint" aria-selected="false">
+          <div>2. Fine Print Exposed</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">5 shrinkflation &amp; pricing traps</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="checklist" aria-selected="false">
+          <div>3. 6-Step Buffer Checklist</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">Lock in savings this week</div>
+        </button>
+      </nav>
+    </div>
+
+    <!-- PANEL 0: Monthly Buffer Calculator -->
+    <section id="panel-buffer" class="tab-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Your Monthly Cost-Shock Exposure &amp; Buffer</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Pre-filled with late-2026 U.S. household averages. Adjust to match your actual monthly spend.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+        <div>
+          <label for="cs-fuel" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Monthly Gas / Fuel ($)
+          </label>
+          <input id="cs-fuel" type="number" min="0" step="10" value="240" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="cs-power" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Monthly Electricity / Heat ($)
+          </label>
+          <input id="cs-power" type="number" min="0" step="10" value="171" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+        <div>
+          <label for="cs-food" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Monthly Groceries ($)
+          </label>
+          <input id="cs-food" type="number" min="0" step="25" value="1060" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+      </div>
+
+      <div id="cs-output" class="mt-6 space-y-4"></div>
+    </section>
+
+    <!-- PANEL 1: Real Shock vs. Markup -->
+    <section id="panel-drivers" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">What Is Actually Driving Prices in Late 2026</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Ground-truth supply-chain chokepoints vs. where companies are padding margins.</p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900">1. Strait of Hormuz &amp; Fuel Chokepoint</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">Gas +60% / Diesel +85%</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Iran war disruptions and tanker attacks pushed U.S. gasoline near <strong>$4.48/gal</strong> and diesel up 85%. Because diesel moves nearly all groceries and freight, heavy/shipped goods carry real transport cost increases.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900">2. Tariffs &amp; USMCA Non-Renewal Friction</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Produce &amp; Electronics</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            New U.S. tariffs and uncertainty around USMCA non-renewal are hitting cross-border fresh produce (tomatoes, avocados, limes), imported electronics, and packaging—while domestic in-season food should <em>not</em> carry tariff markups.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900">3. Residential Electricity Climb</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">$171/mo U.S. Avg</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Electricity bills outpaced wage growth in 31 states over the past year. Shifting high-draw appliances out of peak evening hours is one of the fastest zero-cost ways to cut bills.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: Fine Print Exposed -->
+    <section id="panel-fineprint" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Fine Print Exposed: 5 Everyday Price Traps</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">How retailers quietly raise prices even when the sticker number looks the same.</p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #1 &bull; Shrinkflation Disguise</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Same $4.99 box, 15%&ndash;20% less product inside</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Ignore the front sticker price—look at the tiny <strong>price per ounce / per unit</strong> on the shelf tag. Store brands routinely beat name brands by 25%&ndash;40% on unit price for identical ingredients.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #2 &bull; Fake &ldquo;Tariff Surcharges&rdquo;</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Adding blanket fees on domestic or pre-tariff inventory</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            If a contractor, retailer, or restaurant tacks on an unquoted &ldquo;supply-chain&rdquo; or &ldquo;tariff&rdquo; surcharge after the fact, ask for the itemized line item or switch to a competitor that prices transparently.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #3 &bull; Delivery App Price Padding</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Menu &amp; grocery items marked up 15%&ndash;30% before fees</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Even with &ldquo;free delivery&rdquo; promos, third-party apps quietly inflate each item&rsquo;s base price plus service fees. Ordering directly for pickup saves 20%+ per order.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #4 &bull; Peak-Hour Utility Rates</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Electricity can cost 2x&ndash;3x more between 4 PM and 9 PM</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Many utilities now use Time-of-Use billing. Running the dryer, dishwasher, or space heaters during peak evening hours quietly spikes your bill.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #5 &bull; Bulk-Buy Spoilage</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Buying 2x volume only saves money if 0% goes in the trash</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Only buy dry staples (rice, beans, oats, frozen veg) in bulk—for fresh produce, smaller frequent buys or frozen alternatives beat throwing away 25% of a warehouse pack.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: 6-Step Checklist -->
+    <section id="panel-checklist" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">6-Step Cost-Shock Buffer Checklist</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Practical moves you can lock in this week with zero upfront cost.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="cs-progress" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 / 6 done</span>
+          <button type="button" id="cs-reset" class="text-xs font-semibold text-slate-500 hover:text-slate-900 underline">Reset</button>
+        </div>
+      </div>
+      <div id="cs-list" class="mt-4 space-y-3"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>Zero tracking. Grounded in late-2026 primary data.</div>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://www.urban.org/data-tools/american-affordability-tracker" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">Urban Institute Tracker</a>
+        <a href="https://www.kiplinger.com/investing/economy/the-best-and-worst-money-developments-of-2026" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">2026 Cost Data</a>
+        <a href="https://talkinglogistics.com/2026/12/04/above-the-fold-supply-chain-logistics-news-december-4-2026/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">Supply Chain Updates</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function fmtUSD(val) {
+      return '$' + Math.round(val).toLocaleString('en-US');
+    }
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        tabPanels.forEach((p) => p.classList.toggle('hidden', p.id !== 'panel-' + target));
+      });
+    });
+
+    // Panel 0: Buffer Math
+    function renderBuffer() {
+      const fuel = Math.max(0, Number(document.getElementById('cs-fuel').value) || 0);
+      const power = Math.max(0, Number(document.getElementById('cs-power').value) || 0);
+      const food = Math.max(0, Number(document.getElementById('cs-food').value) || 0);
+
+      const total = fuel + power + food;
+      // Conservative, realistic buffer levers: 12% fuel (route batching/apps/tire pressure), 12% power (off-peak/thermostat), 15% groceries (unit-price + store brand + zero delivery markup)
+      const saveFuel = fuel * 0.12;
+      const savePower = power * 0.12;
+      const saveFood = food * 0.15;
+      const saveTotal = saveFuel + savePower + saveFood;
+
+      document.getElementById('cs-output').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Current Essential Spend</div>
+            <div class="text-2xl font-bold text-slate-900 mt-1">${fmtUSD(total)} / mo</div>
+            <div class="text-xs text-slate-600 mt-1">${fmtUSD(total * 12)} per year across fuel, power &amp; food</div>
+          </div>
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950">
+            <div class="text-xs font-semibold uppercase tracking-wide opacity-80">Realistic Monthly Buffer</div>
+            <div class="text-2xl font-bold mt-1">+${fmtUSD(saveTotal)} / mo saved</div>
+            <div class="text-xs mt-1"><strong>${fmtUSD(saveTotal * 12)} / year</strong> kept in your pocket</div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
+          <div>&bull; <strong>Groceries (~${fmtUSD(saveFood)}/mo):</strong> Switch to unit-price shopping, store brands, and in-season domestic produce instead of tariff-hit imports or delivery apps.</div>
+          <div>&bull; <strong>Fuel (~${fmtUSD(saveFuel)}/mo):</strong> Batch errands into single trips, check station cash/app prices, and keep tires properly inflated.</div>
+          <div>&bull; <strong>Power (~${fmtUSD(savePower)}/mo):</strong> Shift laundry/dishwashing out of 4&ndash;9 PM peak utility windows and check if your utility offers free budget-billing or energy-audit credits.</div>
+        </div>
+      `;
+    }
+
+    ['cs-fuel', 'cs-power', 'cs-food'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderBuffer);
+    });
+
+    // Panel 3: Checklist
+    const items = [
+      { id: 'c1', title: 'Shop strictly by price-per-ounce on shelf tags', desc: 'Beats shrinkflation tricks and saves 15%–30% without cutting food quality.' },
+      { id: 'c2', title: 'Cut out third-party food & grocery delivery markups', desc: 'Pick up directly or cook batch staples—eliminates 20%+ in hidden item padding and fees.' },
+      { id: 'c3', title: 'Check your utility plan for Time-of-Use peak hours', desc: 'Run heavy appliances before 4 PM or after 9 PM if your utility charges peak rates.' },
+      { id: 'c4', title: 'Swap tariff-hit produce for seasonal or frozen domestic', desc: 'Frozen vegetables hold full nutrition, never spoil, and avoid cross-border fresh-produce spikes.' },
+      { id: 'c5', title: 'Batch driving errands & pay cash/debit-discount at pump', desc: 'Station cash discounts often save 10–15 cents/gal at $4.48/gal prices.' },
+      { id: 'c6', title: 'Audit recurring subscriptions & small-business supplier surcharges', desc: 'Cancel unused auto-renews and challenge unquoted "supply chain" add-on fees.' }
+    ];
+    let checkedSet = new Set();
+
+    function renderChecklist() {
+      const box = document.getElementById('cs-list');
+      box.innerHTML = items.map((it) => {
+        const done = checkedSet.has(it.id);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border ${done ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-white'} cursor-pointer hover:bg-slate-50 transition">
+            <input type="checkbox" data-cid="${it.id}" ${done ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900" />
+            <div>
+              <div class="text-sm font-semibold ${done ? 'line-through text-slate-500' : 'text-slate-900'}">${it.title}</div>
+              <div class="text-xs text-slate-600 mt-0.5">${it.desc}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('cs-progress').textContent = `${checkedSet.size} / ${items.length} done`;
+      box.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const id = cb.getAttribute('data-cid');
+          if (cb.checked) checkedSet.add(id);
+          else checkedSet.delete(id);
+          renderChecklist();
+        });
+      });
+    }
+
+    document.getElementById('cs-reset').addEventListener('click', () => {
+      checkedSet.clear();
+      renderChecklist();
+    });
+
+    renderBuffer();
+    renderChecklist();
+  </script>
+</body>
+</html>

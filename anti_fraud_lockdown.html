@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15-Minute Cyber &amp; Scam Lockdown — Free &amp; Plain English (2026)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn[aria-selected="true"] {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
+        <span>100% Free Forever</span>
+        <span>&bull;</span>
+        <span>Zero Subscriptions</span>
+        <span>&bull;</span>
+        <span>Fine Print Exposed</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        15-Minute Anti-AI-Fraud &amp; Cyber Lockdown
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+        Over <strong>470 million data breach notices</strong> went out in just the first half of 2026. Skip the paid &ldquo;monitoring&rdquo; apps&mdash;use the free federal locks below to block new loans, fake tax returns, phone hijacks, and AI voice scams.
+      </p>
+    </header>
+
+    <!-- Navigation -->
+    <nav aria-label="Lockdown Sections" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
+      <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="lockdown" aria-selected="true">
+        <div>1. 15-Minute Free Lockdown</div>
+        <div class="text-xs font-normal opacity-75 mt-0.5">6 free steps that actually stop identity theft</div>
+      </button>
+      <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="fineprint" aria-selected="false">
+        <div>2. Fine Print Exposed</div>
+        <div class="text-xs font-normal opacity-75 mt-0.5">Why &ldquo;free credit monitoring&rdquo; &amp; &ldquo;credit locks&rdquo; are traps</div>
+      </button>
+      <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="deepfake" aria-selected="false">
+        <div>3. Stop AI Voice &amp; Deepfake Scams</div>
+        <div class="text-xs font-normal opacity-75 mt-0.5">Build a 60-second family &amp; team safety rule</div>
+      </button>
+      <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="hacked" aria-selected="false">
+        <div>4. Already Hacked? First 60 Mins</div>
+        <div class="text-xs font-normal opacity-75 mt-0.5">Exact order to stop the bleeding right now</div>
+      </button>
+    </nav>
+
+    <!-- TAB 1: 15-Minute Lockdown Checklist -->
+    <section id="panel-lockdown" class="tab-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Your 6-Step Free Lockdown</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Freezing your credit is 100% free by federal law, never hurts your score, and doesn&rsquo;t stop your current cards from working.</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="lock-progress" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900">0 / 6 done (~15 min left)</span>
+          <button type="button" id="lock-reset" class="text-xs font-semibold text-slate-500 hover:text-slate-900 underline">Reset</button>
+        </div>
+      </div>
+
+      <div class="w-full bg-slate-100 rounded-full h-2 mt-4">
+        <div id="lock-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-200" style="width: 0%"></div>
+      </div>
+
+      <div id="lock-list" class="mt-5 space-y-3"></div>
+    </section>
+
+    <!-- TAB 2: Fine Print Exposed -->
+    <section id="panel-fineprint" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Fine Print Exposed: 4 Traps Companies Don&rsquo;t Explain</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">When you click links on credit-bureau sites or breach letters, here is what is actually happening behind the scenes.</p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #1 &bull; &ldquo;Credit Lock&rdquo; vs. &ldquo;Security Freeze&rdquo;</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">They push paid &ldquo;Credit Locks&rdquo; next to the free &ldquo;Security Freeze&rdquo;</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            A <strong>Credit Lock</strong> is a paid subscription product governed by company terms of service. A <strong>Security Freeze</strong> does the exact same thing (blocks new loans/cards), is <strong>free forever by federal law</strong>, and carries legal protections. Always skip the paid lock and choose <strong>Security Freeze</strong>.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #2 &bull; &ldquo;Free 12-Month Credit Monitoring&rdquo;</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Monitoring is an alarm bell <em>after</em> the burglar is already inside</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            When a breached company offers &ldquo;12 months of free monitoring,&rdquo; it does <strong>not</strong> lock your credit. It only emails you after someone opens a loan in your name&mdash;and often auto-renews into a $20&ndash;$30/month bill later. Freeze your 3 bureaus + ChexSystems instead.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #3 &bull; SMS Text Codes vs. App / Passkeys</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Text-message 2FA codes can be stolen without touching your phone</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Scammers trick phone carriers into moving your number to their SIM card (SIM swapping) and intercept your bank&rsquo;s text codes. Turn on your carrier&rsquo;s free <strong>Number Lock / Port-Out Lock</strong>, and switch your email and bank to an <strong>Authenticator App</strong> or <strong>Passkey</strong>.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #4 &bull; Debit Cards vs. Credit Cards</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">A stolen debit card drains <em>your</em> rent money while the bank investigates</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            If someone steals a debit card number, real cash leaves your checking account immediately. Never link a debit card to random websites or untrusted apps&mdash;use a credit card (paid off monthly) or a separate low-balance virtual card.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Stop AI Voice & Deepfake Scams -->
+    <section id="panel-deepfake" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Stop AI Voice-Clone &amp; Deepfake Scams</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Scammers only need 5 seconds of audio from a social video or voicemail to clone a family member&rsquo;s or boss&rsquo;s voice. Build one unbreakable rule below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+        <div>
+          <label for="df-safeword" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Your Family / Team Safe-Word
+          </label>
+          <input id="df-safeword" type="text" value="Blue Lantern 42" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+          <p class="text-xs text-slate-500 mt-1">Pick something never posted online and never written in a text.</p>
+        </div>
+        <div>
+          <label for="df-limit" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Callback Rule Trigger
+          </label>
+          <select id="df-limit" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="any money, gift card, crypto, or urgent wire" selected>Any urgent money, gift card, or crypto</option>
+            <option value="any password, 2FA code, or login change">Any password, 2FA code, or login request</option>
+            <option value="any emergency pickup or hospital claim">Any emergency / crisis call</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h3 class="text-sm font-bold text-slate-900">Shareable Family &amp; Team Protocol</h3>
+          <button type="button" id="copy-df" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition shrink-0">
+            Copy Rule
+          </button>
+        </div>
+        <pre id="df-card" class="whitespace-pre-wrap text-xs sm:text-sm text-slate-800 bg-white border border-slate-200 rounded-lg p-3.5 font-sans leading-relaxed"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 4: Already Hacked? First 60 Minutes -->
+    <section id="panel-hacked" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Already Hacked? Do These 4 Things in Order</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Don&rsquo;t panic and don&rsquo;t pay a &ldquo;recovery&rdquo; company. Follow this exact sequence.</p>
+      </div>
+
+      <ol class="mt-5 space-y-3 text-sm">
+        <li class="rounded-xl border border-slate-200 p-4">
+          <div class="font-bold text-slate-900">1. Lock your primary email first</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Your email is the master key to every bank password reset. Change the password to a brand-new 16+ character passphrase, sign out of all other devices, and check email forwarding rules for hidden hacker filters.</p>
+        </li>
+        <li class="rounded-xl border border-slate-200 p-4">
+          <div class="font-bold text-slate-900">2. Call your bank&rsquo;s fraud number (back of card) &amp; lock your phone</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Cancel compromised cards, dispute unauthorized transfers immediately, and enable Number Lock / Port-Out Protection with your mobile carrier.</p>
+        </li>
+        <li class="rounded-xl border border-slate-200 p-4">
+          <div class="font-bold text-slate-900">3. Freeze all 3 credit bureaus + ChexSystems (Tab 1)</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Stops thieves from opening new credit cards, auto loans, or checking accounts while you clean up.</p>
+        </li>
+        <li class="rounded-xl border border-slate-200 p-4">
+          <div class="font-bold text-slate-900">4. File a free official report at IdentityTheft.gov</div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">The FTC gives you an official Identity Theft Report that forces banks and credit bureaus to remove fraudulent accounts.</p>
+          <a href="https://www.identitytheft.gov/" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-semibold text-emerald-700 underline hover:text-emerald-900">Open IdentityTheft.gov &rarr;</a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>Zero tracking. Everything stays in your browser.</div>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">Equifax Freeze</a>
+        <a href="https://www.experian.com/help/credit-freeze/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">Experian Freeze</a>
+        <a href="https://www.transunion.com/credit-freeze" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">TransUnion Freeze</a>
+        <a href="https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">IRS IP PIN</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied
+  </div>
+
+  <script>
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        tabPanels.forEach((p) => p.classList.toggle('hidden', p.id !== 'panel-' + target));
+      });
+    });
+
+    // Toast & Copy
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to clipboard');
+      } catch (e) {
+        showToast('Select text to copy');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Tab 1: 6-step lockdown
+    const lockSteps = [
+      {
+        id: 'eq',
+        mins: 3,
+        title: 'Freeze Equifax (Free)',
+        desc: 'Blocks thieves from opening credit cards or loans using Equifax. Skip any paid "Credit Lock" upsell.',
+        url: 'https://www.equifax.com/personal/credit-report-services/credit-freeze/',
+        linkText: 'Go to Equifax Freeze'
+      },
+      {
+        id: 'ex',
+        mins: 3,
+        title: 'Freeze Experian (Free)',
+        desc: 'Select the free "Security Freeze" option—do not pay for Experian CreditLock.',
+        url: 'https://www.experian.com/help/credit-freeze/',
+        linkText: 'Go to Experian Freeze'
+      },
+      {
+        id: 'tu',
+        mins: 3,
+        title: 'Freeze TransUnion (Free)',
+        desc: 'Create a free Service Center login and toggle Security Freeze on. Takes under 3 minutes.',
+        url: 'https://www.transunion.com/credit-freeze',
+        linkText: 'Go to TransUnion Freeze'
+      },
+      {
+        id: 'chex',
+        mins: 2,
+        title: 'Freeze ChexSystems (Stops Fake Bank Accounts)',
+        desc: 'Most people forget this one: ChexSystems is what banks check before opening new checking accounts.',
+        url: 'https://www.chexsystems.com/security-freeze/place-freeze',
+        linkText: 'Go to ChexSystems Freeze'
+      },
+      {
+        id: 'sim',
+        mins: 2,
+        title: 'Turn On Phone Carrier Number Lock / Port-Out PIN',
+        desc: 'Open your AT&T, Verizon, or T-Mobile app and turn on Number Lock so hackers cannot steal your phone number.',
+        url: '',
+        linkText: ''
+      },
+      {
+        id: 'irs',
+        mins: 2,
+        title: 'Get an IRS Identity Protection PIN (6-Digit Tax Lock)',
+        desc: 'Stops anyone from filing a fake tax return in your name. Note: IRS online tool is in scheduled maintenance Nov 16, 2026 – mid-Jan 2027 (use Form 15227 if under $84k/$168k, or set a mid-Jan reminder).',
+        url: 'https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin',
+        linkText: 'IRS IP PIN Page'
+      }
+    ];
+    let lockDone = new Set();
+
+    function renderLockdown() {
+      const container = document.getElementById('lock-list');
+      container.innerHTML = lockSteps.map((st) => {
+        const checked = lockDone.has(st.id);
+        return `
+          <div class="flex items-start gap-3 p-4 rounded-xl border ${checked ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-white'}">
+            <input type="checkbox" id="chk-${st.id}" data-lock="${st.id}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900 cursor-pointer" />
+            <div class="flex-1">
+              <label for="chk-${st.id}" class="flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-bold ${checked ? 'line-through text-slate-500' : 'text-slate-900'}">${st.title}</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">~${st.mins} min</span>
+              </label>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">${st.desc}</p>
+              ${st.url ? `<a href="${st.url}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-semibold text-emerald-700 underline hover:text-emerald-900">${st.linkText} &rarr;</a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const doneCount = lockDone.size;
+      const minsLeft = lockSteps.filter((s) => !lockDone.has(s.id)).reduce((a, b) => a + b.mins, 0);
+      const pct = Math.round((doneCount / lockSteps.length) * 100);
+      document.getElementById('lock-progress').textContent = `${doneCount} / ${lockSteps.length} done (~${minsLeft} min left)`;
+      document.getElementById('lock-bar').style.width = `${pct}%`;
+
+      container.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const id = cb.getAttribute('data-lock');
+          if (cb.checked) lockDone.add(id);
+          else lockDone.delete(id);
+          renderLockdown();
+        });
+      });
+    }
+
+    document.getElementById('lock-reset').addEventListener('click', () => {
+      lockDone.clear();
+      renderLockdown();
+    });
+
+    // Tab 3: Deepfake Rule Card
+    function renderDeepfake() {
+      const word = document.getElementById('df-safeword').value.trim() || '[SAFE_WORD]';
+      const trigger = document.getElementById('df-limit').value;
+      document.getElementById('df-card').textContent =
+`FAMILY / TEAM ANTI-AI-SCAM RULE
+
+1. If someone calls or texts asking for ${trigger}—even if it sounds 100% like me or shows my caller ID—HANG UP.
+2. Call back using the saved contact number in your phone (never the number that just called).
+3. Ask for our private safe-word: "${word}"
+4. No safe-word = no money, no codes, no exceptions.`;
+    }
+
+    ['df-safeword', 'df-limit'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderDeepfake);
+      document.getElementById(id).addEventListener('change', renderDeepfake);
+    });
+
+    document.getElementById('copy-df').addEventListener('click', () => {
+      copyText(document.getElementById('df-card').textContent);
+    });
+
+    // Init
+    renderLockdown();
+    renderDeepfake();
+  </script>
+</body>
+</html>

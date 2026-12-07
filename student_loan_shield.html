@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Loan Default &amp; Garnishment Shield — Free &amp; Plain English (2026)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn[aria-selected="true"] {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .tab-btn[data-tab="shield"][aria-selected="true"] {
+      background-color: #059669;
+      border-color: #059669;
+    }
+    .tab-btn[data-tab="shield"][aria-selected="false"] {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Header (Safe Space) -->
+    <header class="mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
+        <span>100% Free</span>
+        <span>&bull;</span>
+        <span>Zero &ldquo;Relief&rdquo; Fees</span>
+        <span>&bull;</span>
+        <span>Fine Print Exposed</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+        Behind on Student Loans or Facing Garnishment?
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+        Nearly <strong>11 million Americans</strong> are in default or late-stage delinquency right now. Do <strong>not</strong> pay a private company to fix it&mdash;federal law gives you free ways to freeze garnishment and clear default.
+      </p>
+    </header>
+
+    <!-- Navigation -->
+    <div class="mb-6">
+      <button type="button" class="tab-btn w-full text-left px-5 py-4 rounded-2xl text-base font-bold border-2 border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition mb-3" data-tab="shield" aria-selected="true">
+        <div class="flex items-center justify-between gap-2">
+          <span>I Got a Default or Wage-Garnishment Notice &mdash; What Do I Do Today?</span>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20 shrink-0">Start Here</span>
+        </div>
+        <div class="text-xs sm:text-sm font-normal opacity-90 mt-1">Check your exact garnishment cap, whether your loan is paused, and your fastest exit</div>
+      </button>
+
+      <nav aria-label="Student Loan Tools" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="exits" aria-selected="false">
+          <div>1. 2 Free Ways Out</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">Rehabilitation vs. Consolidation</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="fineprint" aria-selected="false">
+          <div>2. Fine Print Exposed</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">5 costly traps to avoid</div>
+        </button>
+        <button type="button" class="tab-btn text-left px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition" data-tab="scripts" aria-selected="false">
+          <div>3. Copy-Paste Scripts</div>
+          <div class="text-xs font-normal opacity-75 mt-0.5">30-day hearing &amp; rehab letters</div>
+        </button>
+      </nav>
+    </div>
+
+    <!-- PANEL 0: Interactive Triage -->
+    <section id="panel-shield" class="tab-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Your Student Loan Status &amp; Paycheck Shield</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Select where your loan stands right now to see your exact legal move.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+        <div>
+          <label for="sl-status" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Where Your Loan Stands
+          </label>
+          <select id="sl-status" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="delinquent">Behind (90&ndash;270 days)</option>
+            <option value="default" selected>In Default (270+ days)</option>
+            <option value="notice">Got 30-Day Garnishment Notice</option>
+            <option value="garnished">Paycheck Already Garnished</option>
+          </select>
+        </div>
+        <div>
+          <label for="sl-type" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Federal Loan Type
+          </label>
+          <select id="sl-type" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <option value="ed" selected>Direct Loan (Dept. of Education)</option>
+            <option value="ffel">Older FFEL (Guaranty Agency)</option>
+            <option value="unsure">Not Sure</option>
+          </select>
+        </div>
+        <div>
+          <label for="sl-pay" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+            Weekly Take-Home Pay ($)
+          </label>
+          <input id="sl-pay" type="number" min="0" step="25" value="750" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+        </div>
+      </div>
+
+      <div id="sl-output" class="mt-6 space-y-4"></div>
+    </section>
+
+    <!-- PANEL 1: 2 Free Ways Out -->
+    <section id="panel-exits" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">2 Free Federal Ways Out of Default</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">You never need to pay a third-party company to do either of these.</p>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-950">
+          <div class="text-xs font-bold uppercase tracking-wide text-emerald-800">Option A &bull; Loan Rehabilitation</div>
+          <h3 class="text-base font-bold mt-1">9 Income-Based Payments</h3>
+          <ul class="text-xs sm:text-sm mt-2 space-y-1.5 leading-relaxed">
+            <li>&bull; Agree in writing to <strong>9 on-time monthly payments</strong> (within 10 consecutive months) based on what you can afford.</li>
+            <li>&bull; If your wages are being garnished, garnishment is lifted after your <strong>5th payment</strong>.</li>
+            <li>&bull; Removes the default status once complete.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-sky-200 bg-sky-50 p-4 text-sky-950">
+          <div class="text-xs font-bold uppercase tracking-wide text-sky-800">Option B &bull; Direct Consolidation</div>
+          <h3 class="text-base font-bold mt-1">Fastest Exit (Before Garnishment)</h3>
+          <ul class="text-xs sm:text-sm mt-2 space-y-1.5 leading-relaxed">
+            <li>&bull; Combines defaulted loans into a new Direct Consolidation Loan under an <strong>Income-Driven Repayment (IDR)</strong> plan.</li>
+            <li>&bull; <strong>Important timing catch:</strong> You cannot consolidate if a wage garnishment order or court judgment is already active until it is lifted.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="text-xs sm:text-sm text-slate-700">
+          <strong>Free Official Help:</strong> Call the Dept. of Education Default Resolution Group at <strong>1-800-621-3115</strong> or use StudentAid.gov directly.
+        </div>
+        <a href="https://studentaid.gov/manage-loans/default/get-out" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition shrink-0 text-center">
+          Open StudentAid.gov &rarr;
+        </a>
+      </div>
+    </section>
+
+    <!-- PANEL 2: Fine Print Exposed -->
+    <section id="panel-fineprint" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Fine Print Exposed: 5 Student Loan Traps</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">What debt-relief callers and servicers don&rsquo;t spell out upfront.</p>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #1 &bull; Paid &ldquo;Student Loan Forgiveness&rdquo; Companies</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Charging $500&ndash;$1,200 for forms that are 100% free on StudentAid.gov</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Private companies cold-call borrowers pretending to be affiliated with the government. Every IDR plan, rehabilitation, and consolidation is completely free directly through the Department of Education.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #2 &bull; Waiting Until Garnishment Starts to Consolidate</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Active garnishment locks you out of fast consolidation</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Once a wage-withholding order is active, federal rules block consolidation until the order is lifted (usually via 5 rehabilitation payments). Act during the 30-day notice window before it starts.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #3 &bull; Assuming All Loans Are Paused</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Older FFEL guaranty-agency loans can still garnish wages</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            While Education Department–held loans have been under a collection pause in 2026, older FFEL loans held by guaranty agencies sit outside that pause and can initiate garnishment.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #4 &bull; Ignoring the 30-Day Notice Letter</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">A timely written hearing request freezes garnishment</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            If you mail or submit a written hearing request within 30 days of receiving a garnishment notice (citing financial hardship), withholding cannot begin until your hearing is decided.
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-bold uppercase tracking-wide text-rose-700">Trap #5 &bull; Tax Refunds &amp; Social Security Offsets</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">Defaulted federal loans can intercept tax refunds and benefits</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+            Unlike private credit cards, federal student loan default can trigger Treasury offsets of tax refunds and portions of Social Security once active collections run—making getting out of default critical.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: Scripts -->
+    <section id="panel-scripts" class="tab-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="pb-4 border-b border-slate-100">
+        <h2 class="text-lg font-bold text-slate-900">Copy-Paste Hearing &amp; Rehabilitation Letters</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Keep a copy and send via trackable mail or portal upload before your 30-day deadline.</p>
+      </div>
+      <div id="sl-scripts" class="mt-5 space-y-4"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>Zero tracking. Official federal rules only.</div>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://studentaid.gov/manage-loans/default/get-out" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">Federal Student Aid: Get Out of Default</a>
+        <a href="https://disb.dc.gov/page/what-student-loan-borrowers-should-know-about-wage-garnishment-and-default-152026" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800">Garnishment Rights Guide</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied
+  </div>
+
+  <script>
+    function fmtUSD(val) {
+      return '$' + Math.round(val).toLocaleString('en-US');
+    }
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        tabPanels.forEach((p) => p.classList.toggle('hidden', p.id !== 'panel-' + target));
+      });
+    });
+
+    // Toast & Copy
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied');
+      } catch (e) {
+        showToast('Select text to copy');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Panel 0: Status & Garnishment Cap
+    function renderShield() {
+      const status = document.getElementById('sl-status').value;
+      const type = document.getElementById('sl-type').value;
+      const pay = Math.max(0, Number(document.getElementById('sl-pay').value) || 0);
+
+      // Federal student loan cap: lesser of 15% disposable pay OR excess over $217.50/week
+      const max15 = pay * 0.15;
+      const excessFloor = Math.max(0, pay - 217.5);
+      const maxGarnish = Math.min(max15, excessFloor);
+      const protectedPay = pay - maxGarnish;
+
+      let actionTitle = '';
+      let actionClass = 'border-amber-200 bg-amber-50 text-amber-950';
+      let actionBody = '';
+
+      if (status === 'delinquent') {
+        actionTitle = 'Act Before Day 270 to Block Default';
+        actionClass = 'border-emerald-200 bg-emerald-50 text-emerald-950';
+        actionBody = 'Your loan is NOT in default yet, so wage garnishment cannot happen. Log into StudentAid.gov today, apply for an Income-Driven Repayment (IDR) plan, or ask your servicer for retroactive forbearance to wipe out the past-due status.';
+      } else if (status === 'default') {
+        actionTitle = 'Use the Window Before Garnishment Starts';
+        actionClass = 'border-amber-200 bg-amber-50 text-amber-950';
+        actionBody = 'You are in default. Call 1-800-621-3115 (or check StudentAid.gov) to start Loan Rehabilitation or Direct Consolidation into IDR right now—before a garnishment order locks out consolidation.';
+      } else if (status === 'notice') {
+        actionTitle = 'Urgent: Send Written Hearing Request Within 30 Days';
+        actionClass = 'border-rose-200 bg-rose-50 text-rose-950';
+        actionBody = 'Request a hearing in writing (Tab 3 script) BEFORE the 30-day deadline on your notice—a timely request legally pauses garnishment until decided. Simultaneously start Rehabilitation or Consolidation.';
+      } else {
+        actionTitle = 'Lift Garnishment via Loan Rehabilitation';
+        actionClass = 'border-rose-200 bg-rose-50 text-rose-950';
+        actionBody = 'Because garnishment is already active, you cannot consolidate yet. Enter a written Loan Rehabilitation agreement (9 affordable monthly payments)—garnishment is lifted after your 5th on-time payment.';
+      }
+
+      let pauseNote = 'Department of Education–held loans have had wage garnishment paused in 2026, making this the ideal moment to clear default proactively.';
+      if (type === 'ffel') {
+        pauseNote = '<strong>FFEL Warning:</strong> Older FFEL loans held by guaranty agencies are <em>outside</em> the Education Department pause and can garnish wages right now.';
+      } else if (type === 'unsure') {
+        pauseNote = 'Log into <strong>StudentAid.gov</strong> to verify whether your loan is held by the Dept. of Education or an older FFEL guaranty agency.';
+      }
+
+      document.getElementById('sl-output').innerHTML = `
+        <div class="rounded-xl border p-4 ${actionClass}">
+          <div class="text-sm font-bold">${actionTitle}</div>
+          <p class="text-xs sm:text-sm mt-1.5 leading-relaxed">${actionBody}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Federal Student Loan Cap</div>
+            <div class="text-xl font-bold text-slate-900 mt-1">Max ${fmtUSD(maxGarnish)}/wk takeable</div>
+            <div class="text-xs text-slate-600 mt-1">Capped at 15% of disposable pay, leaving at least <strong>${fmtUSD(protectedPay)}/wk</strong> protected.</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">2026 Pause Status</div>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${pauseNote}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    ['sl-status', 'sl-type', 'sl-pay'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderShield);
+      document.getElementById(id).addEventListener('change', renderShield);
+    });
+
+    // Panel 3: Scripts
+    const scripts = [
+      {
+        title: '1. 30-Day Wage Garnishment Hearing & Hardship Request',
+        body: `Subject: Timely Request for Administrative Wage Garnishment Hearing — Account #[LOAN_ACCOUNT]\n\nTo Whom It May Concern,\n\nI received your Notice of Intent to Initiate Administrative Wage Garnishment dated [NOTICE_DATE]. Within the 30-day statutory deadline, I am formally requesting a written/oral hearing to object to garnishment on the grounds of financial hardship.\n\nWithholding 15% of my disposable pay would prevent me from covering basic living essentials (housing, utilities, food, and medical costs). Please confirm receipt and place all wage-withholding orders on hold pending a formal hearing decision.\n\nSincerely,\n[YOUR_NAME]`
+      },
+      {
+        title: '2. Request for Income-Based Loan Rehabilitation',
+        body: `Subject: Request for Loan Rehabilitation Agreement — Account #[LOAN_ACCOUNT]\n\nHello Default Resolution Team,\n\nI would like to enter a written Loan Rehabilitation agreement for my defaulted federal student loan(s). Please calculate a reasonable and affordable monthly payment based on my current household income and family size so I can complete the nine required payments and exit default.\n\nThank you,\n[YOUR_NAME]`
+      }
+    ];
+
+    function renderScripts() {
+      const box = document.getElementById('sl-scripts');
+      box.innerHTML = scripts.map((s, i) => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="text-sm font-bold text-slate-900">${s.title}</h3>
+            <button type="button" data-copy="${i}" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition shrink-0">Copy</button>
+          </div>
+          <pre class="whitespace-pre-wrap text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-3 font-sans leading-relaxed">${s.body}</pre>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('button[data-copy]').forEach((b) => {
+        b.addEventListener('click', () => copyText(scripts[Number(b.getAttribute('data-copy'))].body));
+      });
+    }
+
+    renderShield();
+    renderScripts();
+  </script>
+</body>
+</html>
