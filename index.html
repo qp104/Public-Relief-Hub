@@ -1,63 +1,100 @@
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Public Relief Hub — Free, Zero-Spin Survival Tools (2026)</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    .filter-pill[aria-pressed="true"] {
-      background-color: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-    }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
-  <div class="max-w-4xl mx-auto px-4 py-6 sm:py-10">
-    <!-- Header (Safe Space) -->
-    <header class="mb-6">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
-        <span>100% Free Forever</span>
-        <span>&bull;</span>
-        <span>Zero Ads or Affiliates</span>
-        <span>&bull;</span>
-        <span>Nothing Tracked</span>
-      </div>
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-        Free Survival &amp; Fine-Print Shield Hub
-      </h1>
-      <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-        Eight plain-English tools built to solve the biggest financial, healthcare, housing, and fraud bottlenecks in 2026&mdash;with zero upsells, zero propaganda, and every hidden trap exposed.
-      </p>
-    </header>
+  </div>
 
-    <!-- Search & Filter -->
-    <div class="mb-6 space-y-3">
-      <input id="hub-search" type="search" placeholder="Type what you are dealing with (e.g. hospital bill, food, eviction, scam, student loan, transfer fee)..." class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter tools by urgency">
-        <button type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition" data-cat="all" aria-pressed="true">All 8 Tools</button>
-        <button type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition" data-cat="urgent" aria-pressed="false">Immediate Crisis</button>
-        <button type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition" data-cat="debt" aria-pressed="false">Bills &amp; Debt</button>
-        <button type="button" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition" data-cat="global" aria-pressed="false">Global &amp; Cost of Living</button>
+  <!-- Support / Organization Modal -->
+  <div id="hub-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-3">
+        <h2 id="modal-title" class="text-lg font-bold text-slate-900">Support or Partner</h2>
+        <button type="button" id="close-modal" class="text-slate-400 hover:text-slate-800 text-lg font-bold leading-none">&times;</button>
       </div>
+      <div id="modal-body" class="mt-3 text-sm text-slate-600 space-y-3"></div>
     </div>
-
-    <!-- Tool Grid -->
-    <div id="hub-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-    <!-- Footer -->
-    <footer class="mt-8 pt-5 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-      <div>Open-source static suite. Zero cookies, zero analytics, zero data collection.</div>
-      <div>Deployable for $0 on Cloudflare Pages, Netlify, or GitHub Pages.</div>
-    </footer>
   </div>
 
   <script>
+    // === MONETIZATION CONFIG (Edit these 2 lines when ready) ===
+    const SITE_CONFIG = {
+      TIP_JAR_URL: 'https://buy.stripe.com/eVq5kD6cp06Ng1y5SH38400',
+      CONTACT_EMAIL: 
+    };
+
     const tools = [
       {
         num: '#1',
@@ -114,65 +151,3 @@
         file: 'student_loan_shield.html',
         hook: 'Check your 15% federal garnishment cap, FFEL vs. Direct Loan pause status, and 30-day hearing freeze letter.',
         trap: 'Once wage garnishment starts, federal rules block fast consolidation—act during the 30-day notice window.'
-      },
-      {
-        num: '#8',
-        cat: 'debt global',
-        title: 'Home & Auto Insurance Surge Shield',
-        file: 'insurance_surge_shield.html',
-        hook: 'Test whether a small repair claim costs more in 3-year rate hikes than paying cash, plus renewal discount scripts.',
-        trap: 'Even calling claims to "ask if it\'s covered" can log a $0 claim on your CLUE report and raise your rate.'
-      }
-    ];
-
-    let activeCat = 'all';
-
-    function renderGrid() {
-      const q = document.getElementById('hub-search').value.trim().toLowerCase();
-      const filtered = tools.filter((t) => {
-        const catOk = activeCat === 'all' || t.cat.includes(activeCat);
-        const textOk = !q || (t.title + ' ' + t.hook + ' ' + t.trap).toLowerCase().includes(q);
-        return catOk && textOk;
-      });
-
-      const grid = document.getElementById('hub-grid');
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="md:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">No tools matched "${q}". Try clearing the search or clicking "All 8 Tools".</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map((t) => `
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between gap-4">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Tool ${t.num}</span>
-              <span class="text-xs font-mono text-slate-400">${t.file}</span>
-            </div>
-            <h2 class="text-base font-bold text-slate-900">${t.title}</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${t.hook}</p>
-            <div class="mt-3 rounded-lg bg-rose-50 border border-rose-100 p-2.5 text-xs text-rose-900">
-              <strong>Fine Print Exposed:</strong> ${t.trap}
-            </div>
-          </div>
-          <a href="${t.file}" class="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-700 transition">
-            Open Tool &rarr;
-          </a>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('hub-search').addEventListener('input', renderGrid);
-    document.querySelectorAll('.filter-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCat = btn.getAttribute('data-cat');
-        document.querySelectorAll('.filter-pill').forEach((b) => {
-          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-        });
-        renderGrid();
-      });
-    });
-
-    renderGrid();
-  </script>
-</body>
-</html>
